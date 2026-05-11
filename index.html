@@ -27,6 +27,13 @@
   </div>
 
   <!-- ══════════════════════════════════════════
+       SPLASH SCREEN (shown after preload, before intro)
+  ══════════════════════════════════════════ -->
+  <div id="splash" aria-modal="true" role="dialog" aria-label="Welcome">
+    <button id="splash-btn">Get to know me</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════
        FIXED SITE HEADER
   ══════════════════════════════════════════ -->
   <header id="site-header">
@@ -93,23 +100,19 @@
 
       <!-- ── Company logos (hidden by GSAP until their card appears) ──────── -->
 
-      <!-- ZUS Coffee logo · synced with Card 1 -->
-      <img id="logo-zus" src="logo/Zus_Coffee_2025_logo.png" alt="ZUS Coffee" draggable="false" />
+      <!-- ── Top light overlay · fades in after Continue ── -->
+      <div id="top-light" aria-hidden="true"></div>
 
-      <!-- Universiti Malaya logo · synced with Card 2 -->
-      <img id="logo-um" src="logo/Universiti_Malaya_logo.png" alt="Universiti Malaya" draggable="false" onerror="this.style.visibility='hidden'" />
-
-      <!-- Digital Futures logo is embedded inside Card 3 -->
-
-      <!-- Splink Social logo is now embedded inside project-group-a / card-4 -->
-
+      <!-- ── Work Experience label · cursive, top centre ── -->
+      <p id="work-label" aria-hidden="true">Work Experience</p>
 
       <!-- ════════════════════════════════════════
-           WORK EXPERIENCE CARDS  (cards 1 – 4)
+           WORK EXPERIENCE CARDS  (cards 1 – 3)
       ════════════════════════════════════════ -->
 
       <!-- Card 1 · Data Engineer · ZUS Coffee -->
       <article class="glass-card" id="card-1" aria-label="ZUS Coffee card">
+        <img class="card-inline-logo" id="logo-zus" src="logo/Zus_Coffee_2025_logo.png" alt="ZUS Coffee" draggable="false" />
         <span class="card-meta">Nov 2024 – Feb 2025 · Kuala Lumpur</span>
         <span class="card-eyebrow">Data Engineer</span>
         <h2 class="card-title">ZUS Coffee × AWS</h2>
@@ -126,6 +129,7 @@
 
       <!-- Card 2 · No-Code ML · Universiti Malaya -->
       <article class="glass-card" id="card-2" aria-label="HDAS Universiti Malaya card">
+        <img class="card-inline-logo" id="logo-um" src="logo/Universiti_Malaya_logo.png" alt="Universiti Malaya" draggable="false" onerror="this.style.visibility='hidden'" />
         <span class="card-meta">Jan 2026 – Mar 2026 · Kuala Lumpur</span>
         <span class="card-eyebrow">No-Code ML Platform</span>
         <h2 class="card-title">HDAS — Universiti Malaya</h2>
@@ -141,7 +145,7 @@
       </article>
 
       <!-- Digital Futures logo · floats above card-3 on the left, synced by GSAP -->
-      <img id="logo-df" src="logo/Digital_Futures_logo.png" alt="Digital Futures" draggable="false" onerror="this.style.visibility='hidden'" />
+
 
       <!-- Card 3 · Water Management · Digital Futures -->
       <article class="glass-card glass-card--wide" id="card-3" aria-label="Digital Futures card">
@@ -301,6 +305,9 @@
 
     </div><!-- /canvas-wrapper -->
   </div><!-- /scroll-container -->
+
+  <!-- ── Next / Continue button ── -->
+  <button id="next-btn" aria-label="Play intro">Next →</button>
 
   <!-- ══════════════════════════════════════════
        SCRIPTS

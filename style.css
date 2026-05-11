@@ -109,6 +109,47 @@ body {
 
 
 /* ═══════════════════════════════════════════════════════════════
+   SPLASH SCREEN
+   ═══════════════════════════════════════════════════════════════ */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* starts hidden — JS reveals it after loader exits */
+  opacity: 0;
+  pointer-events: none;
+}
+
+#splash-btn {
+  padding: 1rem 3rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 100px;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s, border-color 0.25s, color 0.25s,
+              transform 0.25s;
+}
+
+#splash-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+  transform: scale(1.04);
+}
+
+/* ═══════════════════════════════════════════════════════════════
    FIXED HEADER
    ═══════════════════════════════════════════════════════════════ */
 #site-header {
@@ -121,6 +162,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Hidden until JS starts the sequence */
+  opacity: 0;
   /* Fade-to-transparent gradient so it doesn't compete with video */
   background: linear-gradient(
     to bottom,
@@ -189,7 +232,7 @@ body {
    SCROLL CONTAINER  (sets total scroll height)
    ═══════════════════════════════════════════════════════════════ */
 #scroll-container {
-  height: 1400vh;
+  height: 100vh;   /* JS sets the real height in enableScroll() */
   position: relative;
 }
 
@@ -217,6 +260,22 @@ body {
      centered so letterbox/pillarbox space is equal on both sides */
 }
 
+/* Top light — fades in after Continue, creates the projects scene atmosphere */
+#top-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 55% at 50% 0%,
+    rgba(220, 230, 255, 0.18) 0%,
+    rgba(180, 200, 255, 0.08) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+
 /* Subtle radial vignette for cinematic depth */
 #vignette {
   position: absolute;
@@ -234,6 +293,25 @@ body {
 /* ═══════════════════════════════════════════════════════════════
    INTRO OVERLAY
    ═══════════════════════════════════════════════════════════════ */
+#work-label {
+  position: absolute;
+  top: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 15, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.75;
+  opacity: 0;
+  z-index: 15;
+}
+
 #intro-overlay {
   position: absolute;
   inset: 0;
@@ -365,6 +443,7 @@ body {
   box-shadow: var(--glass-shadow);
 
   /* GSAP owns opacity and y — start hidden */
+  opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
   z-index: 20;
@@ -375,31 +454,23 @@ body {
   pointer-events: auto;
 }
 
-/* ── Brand logos ──────────────────────────────────────────── */
-
-/* ZUS Coffee logo (Card 1 · right card → logo on left) */
-#logo-zus {
-  position: absolute;
-  left: 14.5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: clamp(180px, 22vw, 300px);
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.18));
-  pointer-events: none;
-  will-change: transform, opacity;
-  z-index: 20;
+/* Project groups — hidden from first paint; GSAP animates them in */
+#project-group-a,
+#project-group-b {
+  opacity: 0;
 }
 
-/* Universiti Malaya logo (Card 2 · left card → logo on right) */
-#logo-um,
-/* Digital Futures logo (Card 3 · right card → logo on left) */
-#logo-df,
-/* Splink Social logo (Card 4 · left card → logo on right) */
+/* ── Brand logos ──────────────────────────────────────────── */
+
+/* #logo-zus is now a .card-inline-logo embedded inside #card-1 */
+
+/* #logo-um is now a .card-inline-logo embedded inside #card-2 */
+
+/* Splink Social logo (right of card) */
 #logo-splink {
   position: absolute;
   top: 50%;
+  right: 14.5%;
   transform: translateY(-50%);
   width: clamp(130px, 15vw, 210px);
   height: auto;
@@ -410,29 +481,20 @@ body {
   z-index: 20;
 }
 
-#logo-um    { right: 1%; top: 0%; transform: none; width: clamp(390px, 45vw, 630px); }
-/* #logo-df — floats above card-3, left-aligned with the card edge */
-#logo-df {
-  position: absolute;
-  left: calc(50% - min(46vw, 550px));
-  transform: none;
-  /* bottom aligns just above the card: card bottom 4% + card ~18vh + small gap */
-  bottom: calc(4% + 18vh + 1.2rem);
-  width: clamp(140px, 18vw, 260px);
-  height: auto;
-  object-fit: contain;
-  pointer-events: none;
-  will-change: transform, opacity;
-  z-index: 20;
-}
-#logo-splink { right: 14.5%; }
-
 /* ── Card positions ────────────────────────────────────────── */
 
 /* Odd standalone cards — right side (card-3 has its own rule; 5,7,9 live in groups) */
 #card-1 {
   right: 4.5%;
   top: 16%;
+}
+
+/* ── Shared height for work-experience pair ─────────────────── */
+/* Fixed height so both cards are always identical regardless of  */
+/* logo aspect ratio or text wrapping differences.                */
+#card-1, #card-2 {
+  height: clamp(300px, 46vh, 480px);
+  overflow: hidden;
 }
 
 /* Card 3 — wide, horizontally centred, pinned to bottom */
@@ -505,6 +567,8 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   background-image: none;
   overflow-y: auto;
+  /* Parent group handles show/hide — these cards must stay fully opaque */
+  opacity: 1;
 }
 
 /* Logo inside dark project card (Splink) */
@@ -779,6 +843,57 @@ body {
 
 
 /* ═══════════════════════════════════════════════════════════════
+   NEXT / CONTINUE BUTTON
+   ═══════════════════════════════════════════════════════════════ */
+#next-btn {
+  position: fixed;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  /* Hidden until JS starts the sequence */
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.7rem 2.4rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s, border-color 0.2s, color 0.2s, opacity 0.3s,
+              top 0.4s ease, bottom 0.4s ease;
+  white-space: nowrap;
+}
+
+/* When the button becomes "Continue →" it moves to the centre */
+#next-btn.is-continue {
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#next-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+/* Grayed out + non-interactive while a timeline is playing */
+#next-btn.is-playing {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: default;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 900px) {
@@ -856,8 +971,8 @@ body {
     bottom: 4%;
   }
 
-  /* Hide logos on mobile — too cluttered alongside cards */
-  #logo-um, #logo-df, #logo-splink {
+  /* Hide floating logos on mobile — too cluttered alongside cards */
+  #logo-splink {
     display: none;
   }
 

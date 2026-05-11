@@ -21,6 +21,13 @@
 (function () {
   'use strict';
 
+  /* Prevent the browser from restoring the previous scroll position on reload.
+     Must run before DOMContentLoaded so it takes effect before any layout. */
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+
   /* ─── Constants ────────────────────────────────────────────────────────── */
 
   const TOTAL_FRAMES = 192;
@@ -39,8 +46,11 @@
   const $loaderBar      = document.getElementById('loader-bar');
   const $loaderPct      = document.getElementById('loader-pct');
   const $loaderTrack    = document.querySelector('.loader-track');
+  const $splash         = document.getElementById('splash');
+  const $splashBtn      = document.getElementById('splash-btn');
   const $canvas         = document.getElementById('frame-canvas');
   const $progressFill   = document.getElementById('scroll-progress-fill');
+  const $nextBtn        = document.getElementById('next-btn');
 
   const ctx             = $canvas.getContext('2d', { alpha: false });
 
@@ -166,7 +176,7 @@
     toggleActive('card-1',  t >= 1.0  && t < 2.85);
     toggleActive('card-2',  t >= 3.0  && t < 4.85);
     toggleActive('card-3',  t >= 5.0  && t < 6.85);
-    toggleActive('project-group-a', t >= 7.0  && t < 9.5);
+    toggleActive('project-group-a', t >= 7.5  && t < 9.5);
     toggleActive('project-group-b', t >= 10.0 && t < 12.5);
     toggleActive('card-11', t >= 13.0);
   }
@@ -183,158 +193,178 @@
   function initScrollSequence() {
     gsap.registerPlugin(ScrollTrigger);
 
-    /* ── Initial states (GSAP owns these from this point forward) ─────── */
+    // Reveal canvas now that we're ready to play
+    $canvas.style.opacity = '1';
+    renderFrame(0);
+
+    // Reveal UI chrome
+    gsap.to(['#site-header', '#scroll-progress-track'], { opacity: 1, duration: 0.5, ease: 'power1.out' });
+    gsap.to($nextBtn, { opacity: 1, duration: 0.5, ease: 'power1.out', pointerEvents: 'auto' });
+    $nextBtn.style.pointerEvents = 'auto';
+
+    /* ── Initial states ────────────────────────────────────────────────── */
     gsap.set('.glass-card:not(.glass-card--dark)', { opacity: 0, y: 30 });
     gsap.set('#project-group-a, #project-group-b', { opacity: 0, y: 40 });
-    gsap.set('#logo-zus',    { opacity: 0, x: -30 });
-    gsap.set('#logo-um',     { opacity: 0, x:  30 });
-    gsap.set('#logo-df',     { opacity: 0, x: -30 });
     gsap.set('#intro-overlay', { opacity: 1 });
+    gsap.set('#top-light',     { opacity: 0 });
+    gsap.set('#work-label',    { opacity: 0 });
 
-    /* ── Frame proxy object ───────────────────────────────────────────── */
-    /*  GSAP animates this plain object's .frame property from 0 to 239.
-        The onUpdate callback reads it and calls renderFrame().
-        This is the standard GSAP pattern for canvas frame scrubbing.       */
-    const frameProxy = { frame: 0 };
+    /* ── Lock scroll during button phases ──────────────────────────────── */
+    document.documentElement.style.overflow = 'hidden';
 
     /* ══════════════════════════════════════════════════════════════════════
-       MASTER TIMELINE
-       ──────────────────────────────────────────────────────────────────────
-       Duration: 8 "virtual seconds" (matching the 8-second video).
-       The ScrollTrigger scrubs this timeline from t=0 to t=8 as the user
-       scrolls through the 800 vh page height.
+       PHASE 1 — frames 0 → 143 (video pauses at frame 144).
+       Cards slide IN and STAY.  Continue button activates on complete.
     ══════════════════════════════════════════════════════════════════════ */
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger : '#scroll-container',
-        start   : 'top top',     // pin fires when container top hits viewport top
-        end     : 'bottom bottom', // releases when container bottom hits vp bottom
-        scrub   : 0.5,            // 0.5 s lag → silky cinematic feel
+    const frameProxy1  = { frame: 0 };
+    const TL1_DURATION = (139 / 191) * 8; // ≈ 5.82 s
 
-        onUpdate(self) {
-          // Live scroll-progress bar
-          $progressFill.style.width = `${self.progress * 100}%`;
-
-          // Sync card pointer-events with virtual playhead
-          syncCardPointerEvents(self.progress * 14);
-        },
+    const tl1 = gsap.timeline({
+      paused: true,
+      onComplete() {
+        $nextBtn.classList.remove('is-playing');
+        $nextBtn.classList.add('is-continue');
+        $nextBtn.textContent = 'Continue →';
+        phase = 2;
       },
     });
 
-    /* ── Track 1: Frame scrubbing engine ───────────────────────────────── */
-    /*  Runs the entire 8-unit duration; onUpdate fires on every tick.      */
-    tl.to(frameProxy, {
-      frame    : TOTAL_FRAMES - 1,  // 0 → 239
-      duration : 8,
-      ease     : 'none',            // linear — one frame per unit of scroll
+    tl1.to(frameProxy1, {
+      frame    : 139,
+      duration : TL1_DURATION,
+      ease     : 'none',
       onUpdate() {
-        renderFrame(Math.round(frameProxy.frame));
+        renderFrame(Math.round(frameProxy1.frame));
+        $progressFill.style.width = `${(frameProxy1.frame / 191) * 100}%`;
       },
     }, 0);
 
-    /* ── Track 2: Intro overlay fade-out ───────────────────────────────── */
-    /*  Starts fading at t=0.3 (just after the first scroll movement),
-        fully gone by t=0.8 — gives the user a moment to see the title.    */
-    tl.to('#intro-overlay', {
-      opacity  : 0,
-      duration : 0.5,
-      ease     : 'power1.out',
-    }, 0.3);
+    tl1.to('#intro-overlay', { opacity: 0, duration: 0.5, ease: 'power1.out' }, 0.3);
+    tl1.fromTo('#work-label', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 0.85);
 
-    /* ── Track 3: Card 1 — Data Architect + ZUS logo ──────────────────── */
-    /*  Virtual seconds 1 – 2 (frames 31-60)   → slide in from below.
-        Virtual second  2.5                     → slide out upward.        */
+    /* Card 1 — slides IN, stays (ZUS logo is now embedded inside) */
+    tl1.fromTo('#card-1',
+      { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.0);
 
-    // Logo slides in from the left at the same time as the card
-    gsap.set('#logo-zus', { opacity: 0, x: -30 });
-    tl.fromTo('#logo-zus',
-      { opacity: 0, x: -30 },
-      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
-      1.0
-    );
-    tl.to('#logo-zus',
-      { opacity: 0, x: -22, duration: 0.35, ease: 'power2.in' },
-      2.5
-    );
+    /* Card 2 — slides IN, stays (UM logo is now embedded inside) */
+    tl1.fromTo('#card-2',
+      { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 2.25);
 
-    tl.fromTo('#card-1',
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-      1.0
-    );
-    tl.to('#card-1',
-      { opacity: 0, y: -22, duration: 0.35, ease: 'power2.in' },
-      2.5
-    );
+    /* Card 3 — slides IN, stays */
+    tl1.fromTo('#card-3',
+      { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 4.0);
 
-    /* ── Track 4: Card 2 — HDAS / Universiti Malaya + UM logo ─────────── */
-    tl.fromTo('#logo-um',
-      { opacity: 0, x: 30 },
-      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
-      3.0
-    );
-    tl.to('#logo-um',
-      { opacity: 0, x: 22, duration: 0.35, ease: 'power2.in' },
-      4.5
-    );
-    tl.fromTo('#card-2',
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-      3.0
-    );
-    tl.to('#card-2',
-      { opacity: 0, y: -22, duration: 0.35, ease: 'power2.in' },
-      4.5
-    );
+    /* Enable pointer events when each card appears */
+    tl1.call(() => toggleActive('card-1', true), null, 1.0);
+    tl1.call(() => toggleActive('card-2', true), null, 2.25);
+    tl1.call(() => toggleActive('card-3', true), null, 4.0);
 
-    /* ── Track 5: Card 3 — Digital Futures + DF logo ───────────────────── */
-    tl.fromTo('#logo-df',
-      { opacity: 0, x: -30 },
-      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
-      5.0
-    );
-    tl.to('#logo-df',
-      { opacity: 0, x: -22, duration: 0.35, ease: 'power2.in' },
-      6.5
-    );
-    tl.fromTo('#card-3',
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-      5.0
-    );
-    tl.to('#card-3',
-      { opacity: 0, y: -22, duration: 0.35, ease: 'power2.in' },
-      6.5
-    );
+    /* ══════════════════════════════════════════════════════════════════════
+       PHASE 2 — Continue click.
+       All three cards + DF logo exit simultaneously.
+       Video plays 144 → freeze 171 → black.
+       Top light and project-group-a fade in automatically.
+    ══════════════════════════════════════════════════════════════════════ */
+    const frameProxy2 = { frame: 139 };
 
-    /* ── Track 6: Project Group A — Splink, AWAS, MyMurid (3 cards) ───── */
-    tl.fromTo('#project-group-a',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
-      7.0
-    );
-    tl.to('#project-group-a',
-      { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' },
-      9.0
-    );
+    const tl2 = gsap.timeline({ paused: true, onComplete: enableScroll });
 
-    /* ── Track 7: Project Group B — FSM, Analytics, BND (3 cards) ──────── */
-    tl.fromTo('#project-group-b',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
-      10.0
-    );
-    tl.to('#project-group-b',
-      { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' },
-      12.0
-    );
+    /* All cards + work label exit at the same time */
+    tl2.to(['#card-1', '#card-2', '#card-3', '#work-label'],
+      { opacity: 0, y: -24, duration: 0.45, ease: 'power2.in', stagger: 0 }, 0);
 
-    /* ── Track 8: Card 11 — Get In Touch (pins and stays) ──────────────── */
-    tl.fromTo('#card-11',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
-      13.0
-    );
+    /* Video continues to black */
+    tl2.to(frameProxy2, {
+      frame    : 179,
+      duration : 1.1,
+      ease     : 'none',
+      onUpdate() {
+        const raw = Math.round(frameProxy2.frame);
+        if (raw >= 179) {
+          ctx.clearRect(0, 0, $canvas.width, $canvas.height);
+          currentFrameIndex = raw;
+        } else if (raw >= 170) {
+          renderFrame(170);
+        } else if (raw >= 165) {
+          renderFrame(165);
+        } else {
+          renderFrame(raw);
+        }
+      },
+    }, 0);
+
+    /* Top light fades in as video goes dark */
+    tl2.to('#top-light', { opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.5);
+
+    /* Hold black for ~0.75 s after video ends (video ends at ~1.1 s), then fade-in */
+    tl2.fromTo('#project-group-a',
+      { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power1.out' }, 1.85);
+
+    /* ── Button state machine ───────────────────────────────────────────── */
+    let phase = 0; // 0 = idle | 1 = playing tl1 | 2 = waiting | 3 = playing tl2
+
+    $nextBtn.addEventListener('click', () => {
+      if (phase === 0) {
+        phase = 1;
+        $nextBtn.classList.add('is-playing');
+        tl1.play();
+      } else if (phase === 2) {
+        phase = 3;
+        gsap.to($nextBtn, { opacity: 0, duration: 0.25, ease: 'power1.in',
+          onComplete() { $nextBtn.style.display = 'none'; } });
+        tl2.play();
+      }
+    });
+
+    /* ══════════════════════════════════════════════════════════════════════
+       PHASE 3 — scroll unlocks; project-group-b + CTA driven by ScrollTrigger.
+    ══════════════════════════════════════════════════════════════════════ */
+    function enableScroll() {
+      toggleActive('card-1', false);
+      toggleActive('card-2', false);
+      toggleActive('card-3', false);
+      toggleActive('project-group-a', true);
+
+      gsap.to($nextBtn, {
+        opacity  : 0,
+        y        : 10,
+        duration : 0.3,
+        onComplete() { $nextBtn.style.display = 'none'; },
+      });
+
+      window.scrollTo(0, 0);
+      document.documentElement.style.overflow = '';
+
+      document.getElementById('scroll-container').style.height = '400vh';
+
+      const tl3 = gsap.timeline({
+        scrollTrigger: {
+          trigger : '#scroll-container',
+          start   : 'top top',
+          end     : 'bottom bottom',
+          scrub   : 0.5,
+          onUpdate(self) {
+            $progressFill.style.width = `${self.progress * 100}%`;
+            const t = self.progress * 4;
+            toggleActive('project-group-a', t < 1.5);
+            toggleActive('project-group-b', t >= 1.5 && t < 3.5);
+            toggleActive('card-11',         t >= 3.5);
+          },
+        },
+      });
+
+      /* project-group-a is already visible — just exit on scroll */
+      tl3.to('#project-group-a',
+        { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' }, 1.0);
+
+      tl3.fromTo('#project-group-b',
+        { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 1.5);
+      tl3.to('#project-group-b',
+        { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' }, 3.0);
+
+      tl3.fromTo('#card-11',
+        { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 3.5);
+    }
   }
 
 
@@ -353,9 +383,27 @@
       ease     : 'power2.inOut',
       onComplete() {
         $loader.style.display = 'none';
-        // Safe to initialise GSAP now — all images are in memory
-        initScrollSequence();
+        // Reveal the splash screen
+        $splash.style.pointerEvents = 'auto';
+        gsap.to($splash, { opacity: 1, duration: 0.5, ease: 'power1.out' });
       },
+    });
+
+    // One-time click on "Get to know me"
+    $splashBtn.addEventListener('click', function onSplash() {
+      $splashBtn.removeEventListener('click', onSplash);
+      gsap.to($splash, {
+        opacity  : 0,
+        duration : 0.6,
+        ease     : 'power2.inOut',
+        onComplete() {
+          $splash.style.display = 'none';
+          // Reset scroll to top before starting so ScrollTrigger has a clean baseline
+          document.documentElement.style.overflow = 'hidden';
+          window.scrollTo(0, 0);
+          initScrollSequence();
+        },
+      });
     });
   }
 
@@ -365,6 +413,9 @@
   ═══════════════════════════════════════════════════════════════════════════ */
 
   function init() {
+    // Keep canvas invisible until the splash is dismissed
+    $canvas.style.opacity = '0';
+
     // Size canvas before anything else
     resizeCanvas();
 
@@ -386,10 +437,9 @@
         $loaderTrack.setAttribute('aria-valuenow', pct);
       },
 
-      // onComplete — resize to native frame dimensions, draw, then fade out loader
+      // onComplete — resize to native frame dimensions, then fade out loader
       () => {
         resizeCanvas();     // now refImg is available → sets canvas to native resolution
-        renderFrame(0);     // show first frame before loader disappears
         dismissLoader();
       }
     );
