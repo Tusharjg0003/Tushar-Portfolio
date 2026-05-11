@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tushar Jaggi — Data Scientist & Full-Stack Developer. Building scalable data pipelines, ML platforms, and immersive web experiences." />
+  <title>Tushar Jaggi — Portfolio</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════════ -->
+  <div id="loader" role="status" aria-live="polite">
+    <p id="loader-name">TUSHAR JAGGI</p>
+    <div class="loader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="loader-bar"></div>
+    </div>
+    <p id="loader-pct">0%</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       FIXED SITE HEADER
+  ══════════════════════════════════════════ -->
+  <header id="site-header">
+    <span class="header-name">Tushar Jaggi</span>
+    <nav class="header-links" aria-label="Contact links">
+      <a href="mailto:tushar.jaggi0003@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/tushar-jaggi-164a77315" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </header>
+
+  <!-- Top scroll-progress indicator -->
+  <div id="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-fill"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       MAIN SCROLL SEQUENCE  (800 vh)
+  ══════════════════════════════════════════ -->
+  <div id="scroll-container">
+
+    <!-- Sticky canvas stage — pinned at 100 vh -->
+    <div id="canvas-wrapper">
+
+      <!-- Video frame canvas -->
+      <canvas id="frame-canvas"></canvas>
+
+      <!-- Vignette overlay for depth -->
+      <div id="vignette" aria-hidden="true"></div>
+
+      <!-- ─── INTRO OVERLAY (fades on first scroll) ─── -->
+      <div id="intro-overlay" aria-label="Intro">
+        <div class="intro-left">
+          <h1 class="intro-title">Tushar<br>Jaggi</h1>
+          <span class="intro-age">23 years old</span>
+        </div>
+        <div class="intro-right">
+          <p class="intro-sub">Data Scientist &amp;<br>Full-Stack Developer</p>
+          <div class="intro-edu">
+            <div class="intro-edu__item">
+              <span class="intro-edu__school">Monash University</span>
+              <span class="intro-edu__detail">B.CompSci (Data Science) &middot; CGPA 3.845</span>
+            </div>
+            <div class="intro-edu__item">
+              <span class="intro-edu__school">Taylor's College</span>
+              <span class="intro-edu__detail">SACE &middot; ATAR 94.85</span>
+            </div>
+            <div class="intro-edu__item">
+              <span class="intro-edu__school">St. John's Institution</span>
+              <span class="intro-edu__detail">SPM &middot; 9As</span>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-cta" aria-hidden="true">
+          <span>Scroll to explore</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════════════
+           GLASSMORPHISM INFO CARDS
+           All cards start hidden; GSAP drives their
+           opacity and y-translation via scroll scrub.
+      ════════════════════════════════════════ -->
+
+      <!-- ── Company logos (hidden by GSAP until their card appears) ──────── -->
+
+      <!-- ZUS Coffee logo · synced with Card 1 -->
+      <img id="logo-zus" src="logo/Zus_Coffee_2025_logo.png" alt="ZUS Coffee" draggable="false" />
+
+      <!-- Universiti Malaya logo · synced with Card 2 -->
+      <img id="logo-um" src="logo/Universiti_Malaya_logo.png" alt="Universiti Malaya" draggable="false" onerror="this.style.visibility='hidden'" />
+
+      <!-- Digital Futures logo is embedded inside Card 3 -->
+
+      <!-- Splink Social logo is now embedded inside project-group-a / card-4 -->
+
+
+      <!-- ════════════════════════════════════════
+           WORK EXPERIENCE CARDS  (cards 1 – 4)
+      ════════════════════════════════════════ -->
+
+      <!-- Card 1 · Data Engineer · ZUS Coffee -->
+      <article class="glass-card" id="card-1" aria-label="ZUS Coffee card">
+        <span class="card-meta">Nov 2024 – Feb 2025 · Kuala Lumpur</span>
+        <span class="card-eyebrow">Data Engineer</span>
+        <h2 class="card-title">ZUS Coffee × AWS</h2>
+        <ul class="card-bullets">
+          <li>Selected as inaugural tech intern — designed AWS cloud infrastructure and data strategy</li>
+          <li>Migrated retail datasets to Apache Parquet via AWS Glue &amp; S3, cutting storage by 25%</li>
+          <li>Accelerated Amazon Redshift query performance by 35% with optimized distribution keys</li>
+          <li>Visualized key metrics via AWS QuickSight dashboards for cross-functional stakeholders</li>
+        </ul>
+        <div class="card-tags">
+          <span>AWS Glue</span><span>Apache Parquet</span><span>Redshift</span><span>QuickSight</span>
+        </div>
+      </article>
+
+      <!-- Card 2 · No-Code ML · Universiti Malaya -->
+      <article class="glass-card" id="card-2" aria-label="HDAS Universiti Malaya card">
+        <span class="card-meta">Jan 2026 – Mar 2026 · Kuala Lumpur</span>
+        <span class="card-eyebrow">No-Code ML Platform</span>
+        <h2 class="card-title">HDAS — Universiti Malaya</h2>
+        <ul class="card-bullets">
+          <li>Architected HDAS — a no-code ML platform democratizing data science for healthcare</li>
+          <li>Implemented 16 ML algorithms (14 supervised, 2 unsupervised) for non-technical users</li>
+          <li>Built automated data cleaning engine for rapid clinical dataset preprocessing</li>
+          <li>Integrated interactive visualizations enabling direct export to medical reports</li>
+        </ul>
+        <div class="card-tags">
+          <span>Python</span><span>Scikit-learn</span><span>React</span><span>MongoDB</span>
+        </div>
+      </article>
+
+      <!-- Digital Futures logo · floats above card-3 on the left, synced by GSAP -->
+      <img id="logo-df" src="logo/Digital_Futures_logo.png" alt="Digital Futures" draggable="false" onerror="this.style.visibility='hidden'" />
+
+      <!-- Card 3 · Water Management · Digital Futures -->
+      <article class="glass-card glass-card--wide" id="card-3" aria-label="Digital Futures card">
+        <span class="card-meta">Feb 2026 – Present · Riyadh (Remote)</span>
+        <span class="card-eyebrow">Water Management</span>
+        <h2 class="card-title">Digital Futures</h2>
+        <ul class="card-bullets card-bullets--grid">
+          <li>Developing modular Water Management System for optimized resource allocation via simulation</li>
+          <li>Engineered Production Module modelling treatment plants, pump capacities &amp; demand</li>
+          <li>Built React Dispatching Module — centralized control for pumps, reservoirs, valves</li>
+          <li>Reduced UI re-rendering latency by 25% through optimized frontend state management</li>
+        </ul>
+        <div class="card-tags">
+          <span>React</span><span>MongoDB</span><span>Node.js</span><span>TypeScript</span>
+        </div>
+      </article>
+
+      <!-- ════════════════════════════════════════
+           PROJECT SECTION  (groups A & B)
+           Cards 4-6 appear together, then 7-9
+      ════════════════════════════════════════ -->
+
+      <!-- Project Group A · Splink Social, AWAS, MyMurid -->
+      <div id="project-group-a" class="project-group">
+        <p class="projects-label">Projects</p>
+        <div class="project-row">
+
+          <!-- Card 4 · Splink Social -->
+          <article class="glass-card glass-card--dark" id="card-4" aria-label="Splink Social card">
+            <img class="card-inline-logo" src="logo/Splink_Social_logo.png" alt="Splink Social" onerror="this.style.display='none'" />
+            <span class="card-meta">Jan 2026 – Present · Kuala Lumpur</span>
+            <span class="card-eyebrow">Interactive Web</span>
+            <h2 class="card-title">Splink Social</h2>
+            <ul class="card-bullets">
+              <li>Architected React + Three.js promotional platform for a university sports ecosystem</li>
+              <li>Built Admin Dashboard with real-time club activity &amp; event lifecycle visualization</li>
+              <li>Engineered Firebase backend for lead generation and user acquisition pipeline</li>
+              <li>Live pilot active across multiple Malaysian universities &amp; private clubs</li>
+            </ul>
+            <div class="card-tags">
+              <span>Three.js</span><span>React</span><span>Firebase</span><span>WebGL</span>
+            </div>
+          </article>
+
+          <!-- Card 5 · AWAS Stream Processing -->
+          <article class="glass-card glass-card--dark" id="card-5" aria-label="AWAS Big Data card">
+            <span class="card-meta">Academic · Monash University</span>
+            <span class="card-eyebrow">Big Data</span>
+            <h2 class="card-title">AWAS Stream Processing</h2>
+            <ul class="card-bullets">
+              <li>Designed real-time Kafka + Spark Structured Streaming pipeline for traffic analytics</li>
+              <li>Processed thousands of traffic sensor events per second at production throughput</li>
+              <li>Implemented watermarking &amp; stateful processing for out-of-order data handling</li>
+              <li>Maintained exactly-once semantics across the full distributed pipeline</li>
+            </ul>
+            <div class="card-tags">
+              <span>Apache Kafka</span><span>Spark</span><span>Python</span><span>Streaming</span>
+            </div>
+          </article>
+
+          <!-- Card 6 · MyMurid -->
+          <article class="glass-card glass-card--dark" id="card-6" aria-label="MyMurid card">
+            <span class="card-meta">1st Runner-Up · China–ASEAN Innovation Quest 2025</span>
+            <span class="card-eyebrow">Award-Winning App</span>
+            <h2 class="card-title">MyMurid</h2>
+            <ul class="card-bullets">
+              <li>Built student meal pre-order system reducing canteen wait times by 70%</li>
+              <li>Designed order-batching algorithms for high-volume school operations</li>
+              <li>Won 1st Runner-Up at China–ASEAN Innovation Quest 2025</li>
+              <li>App currently live and operational across multiple high schools</li>
+            </ul>
+            <div class="card-tags">
+              <span>React</span><span>Node.js</span><span>Algorithms</span><span>Mobile</span>
+            </div>
+          </article>
+
+        </div><!-- /project-row -->
+      </div><!-- /project-group-a -->
+
+
+      <!-- Project Group B · FSM, Health Analytics, BND Global -->
+      <div id="project-group-b" class="project-group">
+        <p class="projects-label">Projects</p>
+        <div class="project-row">
+
+          <!-- Card 7 · Field Service Mgmt System -->
+          <article class="glass-card glass-card--dark" id="card-7" aria-label="Field Service Management card">
+            <span class="card-meta">Final Year Project · Monash University</span>
+            <span class="card-eyebrow">Final Year Project</span>
+            <h2 class="card-title">Field Service Mgmt System</h2>
+            <ul class="card-bullets">
+              <li>Developed web-based FSM platform with dynamic scheduling and technician tracking</li>
+              <li>Integrated Google Maps API for real-time routing and live field visibility</li>
+              <li>Built type-safe backend with Prisma ORM &amp; PostgreSQL for low-latency data access</li>
+            </ul>
+            <div class="card-tags">
+              <span>React</span><span>Prisma ORM</span><span>PostgreSQL</span><span>Google Maps</span>
+            </div>
+          </article>
+
+          <!-- Card 8 · Health & Food Analytics -->
+          <article class="glass-card glass-card--dark" id="card-8" aria-label="Health and Food Analytics card">
+            <span class="card-meta">Data Visualization · Monash University</span>
+            <span class="card-eyebrow">Data Visualization</span>
+            <h2 class="card-title">Health &amp; Food Analytics</h2>
+            <ul class="card-bullets">
+              <li>Built Tableau dashboards analyzing Food KPI fluctuations across Asia-Pacific</li>
+              <li>Identified critical trends in regional food security and supply chain efficiency</li>
+              <li>Vega-Lite geospatial platform with Choropleth maps for global obesity data</li>
+              <li>Interactive filtering across 50+ countries surfacing socio-economic correlations</li>
+            </ul>
+            <div class="card-tags">
+              <span>Tableau</span><span>Vega-Lite</span><span>Python</span><span>Geospatial</span>
+            </div>
+          </article>
+
+          <!-- Card 9 · BND Global Clothing -->
+          <article class="glass-card glass-card--dark" id="card-9" aria-label="BND Global Clothing card">
+            <span class="card-meta">Personal Project · Founder &amp; Creative Director</span>
+            <span class="card-eyebrow">Founder</span>
+            <h2 class="card-title">BND Global Clothing</h2>
+            <ul class="card-bullets">
+              <li>Founded Breaking Norms Daily — community-centric streetwear with social mission</li>
+              <li>Managed end-to-end: design, production, and digital marketing</li>
+              <li>NGO partnership: profits provided meals for 100 underprivileged families</li>
+            </ul>
+            <div class="card-tags">
+              <span>Brand Strategy</span><span>E-commerce</span><span>Digital Marketing</span>
+            </div>
+          </article>
+
+        </div><!-- /project-row -->
+      </div><!-- /project-group-b -->
+
+
+      <!-- ════════════════════════════════════════
+           CTA CARD  (card 11 · stays pinned)
+      ════════════════════════════════════════ -->
+
+      <!-- Card 11 · Get In Touch -->
+      <article class="glass-card glass-card--cta" id="card-11" aria-label="Contact card">
+        <span class="card-eyebrow">Get In Touch</span>
+        <h2 class="card-title">Let's build something<br>scalable.</h2>
+        <p class="card-body">
+          Monash University CS graduate specialising in Data Science.<br>
+          Open to full-stack, data engineering, and product-led opportunities.
+        </p>
+        <div class="card-contact">
+          <a href="mailto:tushar.jaggi0003@gmail.com" class="contact-link contact-link--email">
+            tushar.jaggi0003@gmail.com
+          </a>
+          <a href="tel:+60122390357" class="contact-link contact-link--phone">
+            +60 12 239 0357
+          </a>
+        </div>
+      </article>
+
+    </div><!-- /canvas-wrapper -->
+  </div><!-- /scroll-container -->
+
+  <!-- ══════════════════════════════════════════
+       SCRIPTS
+       GSAP 3 + ScrollTrigger loaded from CDN,
+       then our main module.
+  ══════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>

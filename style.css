@@ -1,0 +1,892 @@
+/* ═══════════════════════════════════════════════════════════════
+   style.css  ·  Tushar Jaggi Portfolio
+   Scroll-driven video frame sequence with Glassmorphism cards
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  --accent-cyan:   #6ee7f7;
+  --accent-purple: #a78bfa;
+  --accent-pink:   #f472b6;
+
+  /* Glassmorphism tokens — off-white for white video backgrounds */
+  --glass-bg:         rgba(248, 246, 242, 0.91);
+  --glass-border:     rgba(0, 0, 0, 0.07);
+  --glass-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-highlight:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      transparent 55%
+    );
+
+  /* Card accent — dark teal, legible on off-white */
+  --card-accent: #0e7490;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Card */
+  --card-width: min(430px, 88vw);
+  --card-radius: 20px;
+  --card-padding: 1.85rem 2.1rem;
+}
+
+
+/* ─── Reset & Base ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* Let GSAP own all scroll behaviour */
+  scroll-behavior: auto;
+  font-size: 16px;
+}
+
+body {
+  background: #070709;
+  color: #fff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   LOADING SCREEN
+   ═══════════════════════════════════════════════════════════════ */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #070709;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+#loader-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  color: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+}
+
+.loader-track {
+  width: 220px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#loader-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  border-radius: 2px;
+  transition: width 0.07s linear;
+}
+
+#loader-pct {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.18);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIXED HEADER
+   ═══════════════════════════════════════════════════════════════ */
+#site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Fade-to-transparent gradient so it doesn't compete with video */
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 7, 9, 0.65) 0%,
+    transparent 100%
+  );
+  pointer-events: none; /* clicks fall through to cards */
+}
+
+.header-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.header-links {
+  display: flex;
+  gap: 1.75rem;
+  pointer-events: auto;
+}
+
+.header-links a {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.header-links a:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLL PROGRESS BAR  (very top of viewport)
+   ═══════════════════════════════════════════════════════════════ */
+#scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 300;
+  background: transparent;
+}
+
+#scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--accent-cyan),
+    var(--accent-purple),
+    var(--accent-pink)
+  );
+  /* GPU-accelerated via transform in JS; width updated directly */
+  will-change: width;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLL CONTAINER  (sets total scroll height)
+   ═══════════════════════════════════════════════════════════════ */
+#scroll-container {
+  height: 1400vh;
+  position: relative;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   CANVAS WRAPPER  (sticky viewport stage)
+   ═══════════════════════════════════════════════════════════════ */
+#canvas-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  /* Black fallback before first frame loads */
+  background: #000;
+}
+
+#frame-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  /* width/height set by JS to fit the frame's native aspect ratio;
+     centered so letterbox/pillarbox space is equal on both sides */
+}
+
+/* Subtle radial vignette for cinematic depth */
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(7, 7, 9, 0.65) 100%
+  );
+  z-index: 5;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   INTRO OVERLAY
+   ═══════════════════════════════════════════════════════════════ */
+#intro-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Left half — name */
+.intro-left {
+  flex: 0 1 auto;
+  text-align: left;
+}
+
+/* Right half — role/title */
+.intro-right {
+  flex: 0 1 auto;
+  text-align: right;
+}
+
+.intro-title {
+  font-size: clamp(3.6rem, 9vw, 7.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: #0a0a0f;
+  text-shadow: none;
+}
+
+.intro-age {
+  display: block;
+  margin-top: 1.4rem;
+  margin-left: 0.6rem;
+  font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 15, 0.38);
+}
+
+.intro-sub {
+  font-size: clamp(1.17rem, 2.1vw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 15, 0.55);
+  line-height: 1.75;
+  margin-bottom: 1.4rem;
+}
+
+/* Education stack */
+.intro-edu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: right;
+}
+
+.intro-edu__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.intro-edu__school {
+  font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(10, 10, 15, 0.70);
+}
+
+.intro-edu__detail {
+  font-size: clamp(0.62rem, 0.78vw, 0.74rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(10, 10, 15, 0.38);
+}
+
+/* Scroll call-to-action (bottom of overlay) */
+.scroll-cta {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.scroll-cta span {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 15, 0.30);
+}
+
+.scroll-arrow {
+  font-size: 1rem;
+  color: rgba(10, 10, 15, 0.35);
+  animation: bounceDown 1.9s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0);   opacity: 0.35; }
+  50%       { transform: translateY(7px); opacity: 0.75; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   GLASSMORPHISM CARDS
+   ═══════════════════════════════════════════════════════════════ */
+.glass-card {
+  position: absolute;
+  width: var(--card-width);
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+
+  /* Core glassmorphism */
+  background: var(--glass-bg);
+  background-image: var(--glass-highlight);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+
+  /* GSAP owns opacity and y — start hidden */
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 20;
+}
+
+/* Enable pointer events only when a card is visible */
+.glass-card.is-active {
+  pointer-events: auto;
+}
+
+/* ── Brand logos ──────────────────────────────────────────── */
+
+/* ZUS Coffee logo (Card 1 · right card → logo on left) */
+#logo-zus {
+  position: absolute;
+  left: 14.5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(180px, 22vw, 300px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.18));
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 20;
+}
+
+/* Universiti Malaya logo (Card 2 · left card → logo on right) */
+#logo-um,
+/* Digital Futures logo (Card 3 · right card → logo on left) */
+#logo-df,
+/* Splink Social logo (Card 4 · left card → logo on right) */
+#logo-splink {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(130px, 15vw, 210px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.18));
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 20;
+}
+
+#logo-um    { right: 1%; top: 0%; transform: none; width: clamp(390px, 45vw, 630px); }
+/* #logo-df — floats above card-3, left-aligned with the card edge */
+#logo-df {
+  position: absolute;
+  left: calc(50% - min(46vw, 550px));
+  transform: none;
+  /* bottom aligns just above the card: card bottom 4% + card ~18vh + small gap */
+  bottom: calc(4% + 18vh + 1.2rem);
+  width: clamp(140px, 18vw, 260px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 20;
+}
+#logo-splink { right: 14.5%; }
+
+/* ── Card positions ────────────────────────────────────────── */
+
+/* Odd standalone cards — right side (card-3 has its own rule; 5,7,9 live in groups) */
+#card-1 {
+  right: 4.5%;
+  top: 16%;
+}
+
+/* Card 3 — wide, horizontally centred, pinned to bottom */
+#card-3 {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 4%;
+  top: auto;
+  width: min(92vw, 1100px);
+  padding: 0.55rem 1.4rem 0.6rem;
+  max-height: 42vh;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT GROUPS  (dark full-width content section)
+   ═══════════════════════════════════════════════════════════════ */
+.project-group {
+  /* Full-screen overlay — sits on top of the canvas */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 6vh 4% 3vh;
+  background: rgba(5, 5, 8, 0.96);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+  z-index: 20;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.project-group.is-active {
+  pointer-events: auto;
+}
+
+.projects-label {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 4vh;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.project-row {
+  display: flex;
+  gap: 1.5%;
+  align-items: stretch;
+  flex: 1;                   /* fill all remaining height */
+  min-height: 0;             /* allow flex children to shrink properly */
+}
+
+/* Cards inside project groups: override absolute positioning, fill height */
+.project-group .glass-card {
+  position: relative;
+  flex: 1;
+  width: auto;
+  height: 100%;              /* stretch to fill .project-row height */
+  top: auto; left: auto; right: auto; bottom: auto;
+  transform: none;
+  background: rgba(16, 16, 22, 0.80);
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background-image: none;
+  overflow-y: auto;
+}
+
+/* Logo inside dark project card (Splink) */
+.project-group .card-inline-logo {
+  display: block;
+  height: clamp(28px, 3.5vh, 44px);
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  margin-bottom: 0.6rem;
+  opacity: 0.85;
+}
+
+/* White text overrides for dark cards */
+.project-group .card-meta    { color: rgba(255, 255, 255, 0.28); }
+.project-group .card-eyebrow { color: var(--accent-cyan); }
+.project-group .card-eyebrow::before { background: var(--accent-cyan); }
+.project-group .card-title   { color: rgba(255, 255, 255, 0.92); }
+.project-group .card-bullets li        { color: rgba(255, 255, 255, 0.60); }
+.project-group .card-bullets li::before { color: var(--accent-cyan); }
+.project-group .card-tags span {
+  color: rgba(255, 255, 255, 0.40);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Card 2 — left side */
+#card-2 {
+  left: 4.5%;
+  top: 16%;
+}
+
+/* Card 11 — full-viewport dark centred panel (CTA) */
+#card-11 {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4rem 8vw;
+}
+
+/* ── Card internals ────────────────────────────────────────── */
+
+/* Date / location metadata line above the eyebrow */
+.card-meta {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 15, 0.38);
+  margin-bottom: 0.45rem;
+}
+
+/* Bullet list replacing card-body paragraph on detail cards */
+.card-bullets {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.card-bullets li {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: rgba(10, 10, 15, 0.60);
+  font-weight: 400;
+  padding-left: 1.1em;
+  position: relative;
+}
+
+.card-bullets li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--card-accent);
+  font-weight: 700;
+}
+
+.card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  margin-bottom: 0.7rem;
+}
+
+/* Decorative rule before eyebrow text */
+.card-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--card-accent);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(10, 10, 15, 0.90);
+  letter-spacing: -0.015em;
+  margin-bottom: 0.7rem;
+}
+
+.card-body {
+  font-size: 0.875rem;
+  line-height: 1.72;
+  color: rgba(10, 10, 15, 0.58);
+  font-weight: 400;
+}
+
+/* Wide card header: text on left, logo on right */
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 0;
+}
+
+/* Logo embedded inside the card */
+.card-inline-logo {
+  flex-shrink: 0;
+  height: clamp(55px, 7vh, 85px);  /* HEIGHT drives size — width scales naturally */
+  width: auto;
+  max-width: clamp(220px, 30vw, 420px);
+  object-fit: contain;
+  opacity: 0.88;
+}
+
+/* 2×2 bullet grid for wide cards */
+.card-bullets--grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  row-gap: 0.12rem;
+  margin-top: 0.22rem;
+}
+
+#card-3 .card-meta    { margin-bottom: 0.2rem; font-size: 0.66rem; }
+#card-3 .card-eyebrow { margin-bottom: 0.3rem; font-size: 0.72rem; }
+#card-3 .card-title   { margin-bottom: 0.1rem; font-size: 1.35rem; }
+#card-3 .card-tags    { margin-top: 0.4rem; }
+#card-3 .card-bullets li { font-size: 0.88rem; line-height: 1.55; }
+
+/* Tech-stack pill tags */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+}
+
+.card-tags span {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 15, 0.48);
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 100px;
+  padding: 0.22rem 0.62rem;
+}
+
+/* ── CTA card (Card 4) overrides — dark aesthetic ─────────── */
+.glass-card--cta {
+  text-align: center;
+  background: rgba(6, 6, 10, 0.88);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 32px 80px rgba(0, 0, 0, 0.7);
+  background-image: none;
+}
+
+/* Override inherited light-card text colours for Card 11 (CTA) */
+.glass-card--cta .card-eyebrow {
+  justify-content: center;
+  color: var(--accent-cyan);
+}
+
+.glass-card--cta .card-eyebrow::before {
+  display: none;
+}
+
+.glass-card--cta .card-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 1.2rem;
+}
+
+.glass-card--cta .card-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  margin-bottom: 1.1rem;
+}
+
+.glass-card--cta .card-body {
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 300;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Contact buttons */
+.card-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.2rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 0.5rem 1.15rem;
+  border-radius: 100px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.contact-link--email {
+  background: rgba(110, 231, 247, 0.10);
+  border: 1px solid rgba(110, 231, 247, 0.28);
+  color: var(--accent-cyan);
+  font-size: 1rem;
+  padding: 0.75rem 1.8rem;
+}
+.contact-link--email:hover {
+  background: rgba(110, 231, 247, 0.20);
+  border-color: rgba(110, 231, 247, 0.5);
+}
+
+.contact-link--phone {
+  background: rgba(167, 139, 250, 0.10);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  color: var(--accent-purple);
+  font-size: 1rem;
+  padding: 0.75rem 1.8rem;
+}
+.contact-link--phone:hover {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  /* Tighten card padding on medium screens */
+  :root {
+    --card-padding: 1.5rem 1.65rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Header */
+  #site-header {
+    padding: 1rem 1.2rem;
+  }
+
+  /* Intro: collapse to stacked column on mobile */
+  #intro-overlay {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 6%;
+    gap: 0.65rem;
+    text-align: center;
+  }
+  .intro-left,
+  .intro-right {
+    text-align: center;
+  }
+
+  /* Push cards to bottom of screen, full width, no side offset. */
+  #card-1, #card-2 {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: auto;
+    bottom: 22%;
+  }
+
+  /* Card 3 on mobile: full width, bottom */
+  #card-3 {
+    left: 4vw;
+    right: 4vw;
+    width: auto;
+    transform: none;
+    bottom: 4%;
+    top: auto;
+  }
+
+  /* Project groups on mobile: stack cards vertically, each auto height */
+  .project-group {
+    padding: 5vh 5% 3vh;
+    overflow-y: auto;
+  }
+  .projects-label {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    margin-bottom: 2.5vh;
+  }
+  .project-row {
+    flex-direction: column;
+    flex: none;
+    gap: 1rem;
+  }
+  .project-group .glass-card {
+    height: auto;
+  }
+
+  .card-bullets--grid {
+    grid-template-columns: 1fr;
+  }
+
+  #card-11 {
+    left: 5vw;
+    right: 5vw;
+    width: auto;
+    bottom: 4%;
+  }
+
+  /* Hide logos on mobile — too cluttered alongside cards */
+  #logo-um, #logo-df, #logo-splink {
+    display: none;
+  }
+
+  /* Smaller title on mobile */
+  .card-title {
+    font-size: 1.05rem;
+  }
+
+  .contact-link {
+    font-size: 0.73rem;
+    padding: 0.45rem 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-sub {
+    letter-spacing: 0.10em;
+  }
+
+  .card-contact {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ─── Reduced-motion preference ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow {
+    animation: none;
+    opacity: 0.4;
+  }
+}
