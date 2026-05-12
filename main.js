@@ -121,8 +121,9 @@
     const img = images[index];
     if (!img || !img.naturalWidth) return;
 
-    // 1:1 draw — one source pixel → one canvas pixel
     ctx.clearRect(0, 0, $canvas.width, $canvas.height);
+
+    // 1:1 draw — one source pixel → one canvas pixel
     ctx.drawImage(img, 0, 0);
 
     currentFrameIndex = index;
@@ -204,10 +205,13 @@
 
     /* ── Initial states ────────────────────────────────────────────────── */
     gsap.set('.glass-card:not(.glass-card--dark)', { opacity: 0, y: 30 });
-    gsap.set('#project-group-a, #project-group-b', { opacity: 0, y: 40 });
+    gsap.set('#project-group-a', { opacity: 0, y: 40 });
     gsap.set('#intro-overlay', { opacity: 1 });
     gsap.set('#top-light',     { opacity: 0 });
     gsap.set('#work-label',    { opacity: 0 });
+
+    /* ── Pre-inject scan overlays into project group ───────────────────── */
+    addScanOverlays(document.getElementById('project-group-a'));
 
     /* ── Lock scroll during button phases ──────────────────────────────── */
     document.documentElement.style.overflow = 'hidden';
@@ -225,6 +229,8 @@
         $nextBtn.classList.remove('is-playing');
         $nextBtn.classList.add('is-continue');
         $nextBtn.textContent = 'Continue →';
+        $nextBtn.style.display = '';
+        gsap.fromTo($nextBtn, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out' });
         phase = 2;
       },
     });
@@ -293,12 +299,30 @@
       },
     }, 0);
 
+    /* Zoom canvas in as Continue is clicked — held until flash peaks */
+    gsap.set('#frame-canvas', { transformOrigin: '50% 50%' });
+    tl2.fromTo('#frame-canvas',
+      { scale: 1 },
+      { scale: 1.35, duration: 0.75, ease: 'power2.in' }, 0);
+
     /* Top light fades in as video goes dark */
     tl2.to('#top-light', { opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.5);
 
-    /* Hold black for ~0.75 s after video ends (video ends at ~1.1 s), then fade-in */
+    /* Flash burst — ramps to full white, then fades to black (project group behind) */
+    tl2.fromTo('#transition-flash',
+      { opacity: 0 },
+      { opacity: 1, duration: 0.1, ease: 'power4.in' }, 0.72);
+    /* Project group is already visible behind the flash as it fades */
+    tl2.to('#transition-flash',
+      { opacity: 0, duration: 0.7, ease: 'power2.out' }, 0.82);
+
+    /* Project group comes in as flash finishes fading */
     tl2.fromTo('#project-group-a',
-      { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power1.out' }, 1.85);
+      { opacity: 0, scale: 1.04 },
+      { opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' }, 1.42);
+
+    /* Trigger entrance animation (scramble + scan wipe) for group-a */
+    tl2.call(() => runEntrance(document.getElementById('project-group-a')), null, 1.52);
 
     /* ── Button state machine ───────────────────────────────────────────── */
     let phase = 0; // 0 = idle | 1 = playing tl1 | 2 = waiting | 3 = playing tl2
@@ -307,6 +331,8 @@
       if (phase === 0) {
         phase = 1;
         $nextBtn.classList.add('is-playing');
+        gsap.to($nextBtn, { opacity: 0, duration: 0.25, ease: 'power1.in',
+          onComplete() { $nextBtn.style.display = 'none'; } });
         tl1.play();
       } else if (phase === 2) {
         phase = 3;
@@ -335,7 +361,7 @@
       window.scrollTo(0, 0);
       document.documentElement.style.overflow = '';
 
-      document.getElementById('scroll-container').style.height = '400vh';
+      document.getElementById('scroll-container').style.height = '300vh';
 
       const tl3 = gsap.timeline({
         scrollTrigger: {
@@ -345,25 +371,19 @@
           scrub   : 0.5,
           onUpdate(self) {
             $progressFill.style.width = `${self.progress * 100}%`;
-            const t = self.progress * 4;
-            toggleActive('project-group-a', t < 1.5);
-            toggleActive('project-group-b', t >= 1.5 && t < 3.5);
-            toggleActive('card-11',         t >= 3.5);
+            const t = self.progress * 3;
+            toggleActive('project-group-a', t < 2.0);
+            toggleActive('card-11',         t >= 2.5);
           },
         },
       });
 
       /* project-group-a is already visible — just exit on scroll */
       tl3.to('#project-group-a',
-        { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' }, 1.0);
-
-      tl3.fromTo('#project-group-b',
-        { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 1.5);
-      tl3.to('#project-group-b',
-        { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' }, 3.0);
+        { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' }, 2.0);
 
       tl3.fromTo('#card-11',
-        { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 3.5);
+        { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 2.5);
     }
   }
 
@@ -407,6 +427,82 @@
     });
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     ENTRANCE ANIMATIONS — Scramble Text + Scan Line Wipe
+  ═══════════════════════════════════════════════════════════════════════════ */
+
+  const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@!?';
+
+  /**
+   * Scrambles an element's text from random chars, resolving left→right over
+   * `duration` ms, then restores the original string exactly.
+   */
+  function scrambleText(el, duration = 600) {
+    const original = el.textContent;
+    const len = original.length;
+    const startTime = performance.now();
+    const rand = () => SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+
+    const id = setInterval(() => {
+      const elapsed = performance.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const resolved = Math.floor(progress * len);
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        if (original[i] === ' ') { out += ' '; }
+        else if (i < resolved)   { out += original[i]; }
+        else                     { out += rand(); }
+      }
+      el.textContent = out;
+      if (progress >= 1) {
+        clearInterval(id);
+        el.textContent = original;
+      }
+    }, 40);
+  }
+
+  /**
+   * Injects a .scan-overlay div into every .glass-card inside groupEl
+   * (idempotent — skips cards that already have one).
+   */
+  function addScanOverlays(groupEl) {
+    groupEl.querySelectorAll('.glass-card').forEach(card => {
+      if (!card.querySelector('.scan-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'scan-overlay';
+        card.appendChild(overlay);
+      }
+    });
+  }
+
+  /**
+   * Triggers the full entrance animation for a project group:
+   *  - Scrambles .projects-label and each .card-title
+   *  - Wipes each .scan-overlay upward revealing card content
+   * @param {HTMLElement} groupEl
+   * @param {number} baseDelayMs  Extra delay before the first card fires
+   */
+  function runEntrance(groupEl, baseDelayMs = 0) {
+    const label = groupEl.querySelector('.projects-label');
+    if (label) scrambleText(label, 2500);
+
+    groupEl.querySelectorAll('.glass-card').forEach((card, i) => {
+      const title = card.querySelector('.card-title');
+      const overlay = card.querySelector('.scan-overlay');
+      const delay = baseDelayMs / 1000 + i * 1.0;
+
+      if (title) {
+        setTimeout(() => scrambleText(title, 1000), baseDelayMs + i * 1000);
+      }
+      if (overlay) {
+        gsap.fromTo(overlay,
+          { y: '0%' },
+          { y: '-101%', duration: 1.0, ease: 'power2.inOut', delay }
+        );
+      }
+    });
+  }
 
   /* ═══════════════════════════════════════════════════════════════════════════
      INIT

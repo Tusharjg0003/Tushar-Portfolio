@@ -261,6 +261,16 @@ body {
 }
 
 /* Top light — fades in after Continue, creates the projects scene atmosphere */
+#transition-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
 #top-light {
   position: absolute;
   inset: 0;
@@ -519,7 +529,8 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: 6vh 4% 3vh;
+  gap: 1.5vh;
+  padding: 4vh 4% 3vh;
   background: rgba(5, 5, 8, 0.96);
   backdrop-filter: blur(28px) saturate(130%);
   -webkit-backdrop-filter: blur(28px) saturate(130%);
@@ -535,20 +546,20 @@ body {
 .projects-label {
   width: 100%;
   text-align: center;
-  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
-  margin-bottom: 4vh;
+  margin-bottom: 0;
   line-height: 1;
   flex-shrink: 0;
 }
 
 .project-row {
   display: flex;
-  gap: 1.5%;
+  gap: 1%;
   align-items: stretch;
-  flex: 1;                   /* fill all remaining height */
+  flex: 0 1 38vh;            /* fixed max height, shrinks if needed */
   min-height: 0;             /* allow flex children to shrink properly */
 }
 
@@ -567,14 +578,37 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   background-image: none;
   overflow-y: auto;
+  padding: 0.9rem 1.1rem;
   /* Parent group handles show/hide — these cards must stay fully opaque */
   opacity: 1;
+}
+
+/* Scan-line wipe overlay — covers card, sweeps upward on entrance */
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(16, 16, 22, 0.80);
+  will-change: transform;
+}
+
+.scan-overlay::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(120, 200, 255, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 12px rgba(120, 200, 255, 0.55), 0 0 4px rgba(120, 200, 255, 0.8);
 }
 
 /* Logo inside dark project card (Splink) */
 .project-group .card-inline-logo {
   display: block;
-  height: clamp(28px, 3.5vh, 44px);
+  height: clamp(18px, 2.2vh, 28px);
   width: auto;
   max-width: 120px;
   object-fit: contain;
@@ -583,12 +617,14 @@ body {
 }
 
 /* White text overrides for dark cards */
-.project-group .card-meta    { color: rgba(255, 255, 255, 0.28); }
-.project-group .card-eyebrow { color: var(--accent-cyan); }
+.project-group .card-meta    { color: rgba(255, 255, 255, 0.28); font-size: 0.5rem; margin-bottom: 0.25rem; }
+.project-group .card-eyebrow { color: var(--accent-cyan); font-size: 0.52rem; margin-bottom: 0.4rem; }
 .project-group .card-eyebrow::before { background: var(--accent-cyan); }
-.project-group .card-title   { color: rgba(255, 255, 255, 0.92); }
-.project-group .card-bullets li        { color: rgba(255, 255, 255, 0.60); }
+.project-group .card-title   { color: rgba(255, 255, 255, 0.92); font-size: 0.95rem; margin-bottom: 0.4rem; }
+.project-group .card-bullets { gap: 0.22rem; margin-top: 0.3rem; }
+.project-group .card-bullets li { color: rgba(255, 255, 255, 0.60); font-size: 0.65rem; line-height: 1.45; }
 .project-group .card-bullets li::before { color: var(--accent-cyan); }
+.project-group .card-tags    { margin-top: 0.5rem; gap: 0.3rem; }
 .project-group .card-tags span {
   color: rgba(255, 255, 255, 0.40);
   background: rgba(255, 255, 255, 0.04);
