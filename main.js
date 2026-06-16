@@ -5,15 +5,16 @@
  *
  * Architecture
  * ────────────
- *  1. Preloader  — fetches all 240 frames into Image objects before GSAP starts
+ *  1. Preloader  — fetches all frames into Image objects before GSAP starts
  *  2. Canvas     — DPR-aware renderer with object-fit: cover logic
  *  3. Timeline   — single GSAP timeline (8 virtual "seconds") scrubbed by scroll
  *     • Frame proxy  → drives canvas drawing via onUpdate
  *     • Intro overlay → fades out at t = 0.3
- *     • Card 1 (Data Architect)       → t = 1.0 – 2.85
- *     • Card 2 (Simulations)          → t = 3.0 – 4.85
- *     • Card 3 (Interactive Web)      → t = 5.0 – 6.85
- *     • Card 4 (Get In Touch / CTA)   → t = 7.0   (stays visible)
+ *     • Logo showcase                  → t = 0.88 – frame 0102
+ *     • Work Experience reveal         → frame 0102
+ *     • Work Experience title          → frame 0102 – projects
+ *     • Projects                       → t = 7.25 – 18.0 (one full page each)
+ *     • Contact CTA                    → t = 18.2  (stays visible)
  *  4. Progress bar → updated on every scroll tick
  *  5. Pointer events → toggled per-card so links are only clickable when shown
  */
@@ -24,11 +25,17 @@
   /* ─── Constants ────────────────────────────────────────────────────────── */
 
   const TOTAL_FRAMES = 192;
+  const FRAME_SEQUENCE_DURATION = 8;
+  const ROADMAP_START_TIME = 7.35;
+  const ROADMAP_END_TIME = 9.62;
+  const WORK_REVEAL_FRAME = 102;
+  const WORK_REVEAL_TIME =
+    ((WORK_REVEAL_FRAME - 1) / (TOTAL_FRAMES - 1)) * FRAME_SEQUENCE_DURATION;
 
   /**
    * Returns the relative path for a frame by its 0-based index.
-   * Index 0 → "frames/ezgif-frame-001.jpg"
-   * Index 239 → "frames/ezgif-frame-240.jpg"
+   * Index 0 → "frames/frame_0001.webp"
+   * Index 191 → "frames/frame_0192.webp"
    */
   const frameSrc = (index) =>
     `frames/frame_${String(index + 1).padStart(4, '0')}.webp`;
@@ -46,7 +53,7 @@
 
   /* ─── State ────────────────────────────────────────────────────────────── */
 
-  /** Pre-loaded Image objects indexed 0 – 239 */
+  /** Pre-loaded Image objects indexed 0 – 191 */
   const images = new Array(TOTAL_FRAMES);
 
   /** The 0-based index of the frame currently drawn on canvas */
@@ -105,7 +112,7 @@
    * Copies a single frame onto the canvas at 1:1 pixel mapping.
    * No scaling, no cropping — zero software resampling.
    *
-   * @param {number} index  0-based frame index (0 – 239)
+   * @param {number} index  0-based frame index (0 – 191)
    */
   function renderFrame(index) {
     const img = images[index];
@@ -124,7 +131,7 @@
   ═══════════════════════════════════════════════════════════════════════════ */
 
   /**
-   * Kicks off parallel loading of all 240 frames.
+   * Kicks off parallel loading of all frames.
    *
    * @param {function(number): void} onProgress  Called with 0 – 1 as each
    *                                             image resolves (or errors).
@@ -158,21 +165,74 @@
 
   /**
    * Adds/removes the .is-active class on each card based on the virtual
-   * playhead position (in seconds, 0 – 8).
+   * playhead position.
    *
    * @param {number} t  Virtual playhead in seconds
    */
   function syncCardPointerEvents(t) {
-    toggleActive('card-1',  t >= 1.0  && t < 2.85);
-    toggleActive('card-2',  t >= 3.0  && t < 4.85);
-    toggleActive('card-3',  t >= 5.0  && t < 6.85);
-    toggleActive('project-group-a', t >= 7.0  && t < 9.5);
-    toggleActive('project-group-b', t >= 10.0 && t < 12.5);
-    toggleActive('card-11', t >= 13.0);
+    document.body.classList.toggle('is-project-mode', t >= 9.52 && t < 17.95);
+
+    const roadmapActive = t >= ROADMAP_START_TIME && t < ROADMAP_END_TIME;
+    toggleActive('experience-roadmap', roadmapActive);
+    if (!roadmapActive) closeRoadmapCards();
+
+    toggleActive('project-1', t >= 10.33 && t < 12.1);
+    toggleActive('project-2', t >= 12.25 && t < 13.85);
+    toggleActive('project-3', t >= 14.0  && t < 15.6);
+    toggleActive('project-4', t >= 15.75 && t < 17.35);
+    toggleActive('card-11', t >= 17.95);
   }
 
   function toggleActive(id, active) {
-    document.getElementById(id).classList.toggle('is-active', active);
+    const element = document.getElementById(id);
+    if (element) element.classList.toggle('is-active', active);
+  }
+
+  function closeRoadmapCards() {
+    document.querySelectorAll('[data-roadmap-card].is-expanded').forEach((card) => {
+      card.classList.remove('is-expanded');
+      card.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function initRoadmapInteractions() {
+    const cards = document.querySelectorAll('[data-roadmap-card]');
+
+    cards.forEach((card) => {
+      function toggleCard() {
+        const willExpand = !card.classList.contains('is-expanded');
+        closeRoadmapCards();
+        if (willExpand) {
+          card.classList.add('is-expanded');
+          card.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      card.addEventListener('click', toggleCard);
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleCard();
+        }
+      });
+    });
+  }
+
+  function splitProjectsIntroTitle() {
+    const heading = document.querySelector('#projects-intro h2');
+    if (!heading || heading.dataset.split === 'true') return;
+
+    const text = heading.textContent;
+    heading.textContent = '';
+
+    Array.from(text).forEach((char) => {
+      const letter = document.createElement('span');
+      letter.className = 'projects-intro__letter';
+      letter.textContent = char;
+      heading.appendChild(letter);
+    });
+
+    heading.dataset.split = 'true';
   }
 
 
@@ -182,17 +242,43 @@
 
   function initScrollSequence() {
     gsap.registerPlugin(ScrollTrigger);
+    initRoadmapInteractions();
+    splitProjectsIntroTitle();
 
     /* ── Initial states (GSAP owns these from this point forward) ─────── */
     gsap.set('.glass-card:not(.glass-card--dark)', { opacity: 0, y: 30 });
-    gsap.set('#project-group-a, #project-group-b', { opacity: 0, y: 40 });
-    gsap.set('#logo-zus',    { opacity: 0, x: -30 });
-    gsap.set('#logo-um',     { opacity: 0, x:  30 });
-    gsap.set('#logo-df',     { opacity: 0, x: -30 });
+    gsap.set('#projects-intro', { opacity: 0, yPercent: 8 });
+    gsap.set('#projects-intro h2', { opacity: 1, y: 0, scale: 1 });
+    gsap.set('.projects-intro__letter', {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      filter: 'blur(0px)',
+    });
+    gsap.set('.project-page', { opacity: 0, yPercent: 12 });
+    gsap.set('#project-1', { clipPath: 'inset(0% 0% 100% 0%)' });
+    gsap.set('#project-1 .project-page__visual', {
+      clipPath: 'inset(24% 54% 24% 54%)',
+      rotation: 2.5,
+      scale: 1.16,
+    });
+    gsap.set('#project-1 .project-page__content > *', { opacity: 0, y: 32 });
+    gsap.set('#experience-roadmap', { opacity: 0, yPercent: 8 });
+    gsap.set('.roadmap-line', { '--line-progress': 0 });
+    gsap.set('.roadmap-step', { opacity: 0, y: 28, scale: 0.96 });
+    gsap.set('.roadmap-header', { opacity: 0, y: 22 });
+    gsap.set('#logo-showcase', { opacity: 0 });
+    gsap.set('.company-logo', { opacity: 0, '--pop': 0.62 });
+    gsap.set('.company-logo-label', { opacity: 0, x: 18 });
+    gsap.set('#company-caption', { opacity: 0, y: 18 });
+    gsap.set('#work-experience-reveal', { opacity: 0, scale: 0.9 });
+    gsap.set('#frame-canvas', { filter: 'grayscale(0) contrast(1) brightness(1)' });
     gsap.set('#intro-overlay', { opacity: 1 });
 
     /* ── Frame proxy object ───────────────────────────────────────────── */
-    /*  GSAP animates this plain object's .frame property from 0 to 239.
+    /*  GSAP animates this plain object's .frame property from 0 to 191.
         The onUpdate callback reads it and calls renderFrame().
         This is the standard GSAP pattern for canvas frame scrubbing.       */
     const frameProxy = { frame: 0 };
@@ -200,9 +286,8 @@
     /* ══════════════════════════════════════════════════════════════════════
        MASTER TIMELINE
        ──────────────────────────────────────────────────────────────────────
-       Duration: 8 "virtual seconds" (matching the 8-second video).
-       The ScrollTrigger scrubs this timeline from t=0 to t=8 as the user
-       scrolls through the 800 vh page height.
+       Frame scrubbing runs for the first 8 virtual seconds, then the same
+       scroll-linked timeline continues through projects and contact.
     ══════════════════════════════════════════════════════════════════════ */
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -214,18 +299,18 @@
         onUpdate(self) {
           // Live scroll-progress bar
           $progressFill.style.width = `${self.progress * 100}%`;
-
-          // Sync card pointer-events with virtual playhead
-          syncCardPointerEvents(self.progress * 14);
         },
+      },
+      onUpdate() {
+        syncCardPointerEvents(this.time());
       },
     });
 
     /* ── Track 1: Frame scrubbing engine ───────────────────────────────── */
     /*  Runs the entire 8-unit duration; onUpdate fires on every tick.      */
     tl.to(frameProxy, {
-      frame    : TOTAL_FRAMES - 1,  // 0 → 239
-      duration : 8,
+      frame    : TOTAL_FRAMES - 1,  // 0 → 191
+      duration : FRAME_SEQUENCE_DURATION,
       ease     : 'none',            // linear — one frame per unit of scroll
       onUpdate() {
         renderFrame(Math.round(frameProxy.frame));
@@ -241,99 +326,195 @@
       ease     : 'power1.out',
     }, 0.3);
 
-    /* ── Track 3: Card 1 — Data Architect + ZUS logo ──────────────────── */
-    /*  Virtual seconds 1 – 2 (frames 31-60)   → slide in from below.
-        Virtual second  2.5                     → slide out upward.        */
-
-    // Logo slides in from the left at the same time as the card
-    gsap.set('#logo-zus', { opacity: 0, x: -30 });
-    tl.fromTo('#logo-zus',
-      { opacity: 0, x: -30 },
-      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
-      1.0
+    /* ── Track 3: Company logo showcase, ending at frame 0102 ──────────── */
+    tl.to('#logo-showcase',
+      { opacity: 1, duration: 0.2, ease: 'power2.out' },
+      0.72
     );
-    tl.to('#logo-zus',
-      { opacity: 0, x: -22, duration: 0.35, ease: 'power2.in' },
-      2.5
+    tl.to('#company-caption',
+      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
+      0.78
     );
 
-    tl.fromTo('#card-1',
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-      1.0
+    [
+      ['.company-logo--zus, .company-logo-label--zus', 0.86],
+      ['.company-logo--um, .company-logo--monash', 1.52],
+      ['.company-logo--df, .company-logo-label--df', 2.18],
+      ['.company-logo--splink, .company-logo-label--splink', 2.84],
+      ['.company-logo--vurloe, .company-logo-label--vurloe', 3.50],
+    ].forEach(([selector, start]) => {
+      tl.fromTo(selector,
+        { opacity: 0, '--pop': 0.62 },
+        { opacity: 1, '--pop': 1.08, duration: 0.26, ease: 'back.out(1.9)' },
+        start
+      );
+      tl.to(selector,
+        { opacity: 0, '--pop': 0.72, duration: 0.24, ease: 'back.in(1.4)' },
+        start + 0.42
+      );
+    });
+
+    tl.to('#logo-showcase',
+      { opacity: 0, duration: 0.25, ease: 'power2.in' },
+      WORK_REVEAL_TIME - 0.05
     );
-    tl.to('#card-1',
-      { opacity: 0, y: -22, duration: 0.35, ease: 'power2.in' },
-      2.5
+    tl.to('#company-caption',
+      { opacity: 0, y: -12, duration: 0.25, ease: 'power2.in' },
+      WORK_REVEAL_TIME - 0.24
+    );
+    tl.to('#frame-canvas',
+      {
+        filter: 'grayscale(1) contrast(1.08) brightness(0.92)',
+        duration: 0.28,
+        ease: 'power1.out',
+      },
+      WORK_REVEAL_TIME - 0.18
+    );
+    tl.fromTo('#work-experience-reveal',
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' },
+      WORK_REVEAL_TIME
+    );
+    tl.to('#work-experience-reveal',
+      { opacity: 0, scale: 1.04, duration: 0.34, ease: 'power2.in' },
+      7.12
+    );
+    tl.to('#frame-canvas',
+      {
+        filter: 'grayscale(0) contrast(1) brightness(1)',
+        duration: 0.38,
+        ease: 'power1.out',
+      },
+      7.12
     );
 
-    /* ── Track 4: Card 2 — HDAS / Universiti Malaya + UM logo ─────────── */
-    tl.fromTo('#logo-um',
-      { opacity: 0, x: 30 },
-      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
-      3.0
+    /* ── Track 4: Work roadmap — flow-chart bridge into projects ───────── */
+    tl.fromTo('#experience-roadmap',
+      { opacity: 0, yPercent: 8 },
+      { opacity: 1, yPercent: 0, duration: 0.5, ease: 'power2.out' },
+      7.50
     );
-    tl.to('#logo-um',
-      { opacity: 0, x: 22, duration: 0.35, ease: 'power2.in' },
-      4.5
+    tl.fromTo('.roadmap-header',
+      { opacity: 0, y: 22 },
+      { opacity: 1, y: 0, duration: 0.42, ease: 'power2.out' },
+      7.62
     );
-    tl.fromTo('#card-2',
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-      3.0
+    tl.to('.roadmap-line',
+      { '--line-progress': 1, duration: 1.0, ease: 'power2.inOut' },
+      7.86
     );
-    tl.to('#card-2',
-      { opacity: 0, y: -22, duration: 0.35, ease: 'power2.in' },
-      4.5
+    tl.to('.roadmap-step',
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.42,
+        stagger: 0.18,
+        ease: 'back.out(1.25)',
+      },
+      7.94
     );
-
-    /* ── Track 5: Card 3 — Digital Futures + DF logo ───────────────────── */
-    tl.fromTo('#logo-df',
-      { opacity: 0, x: -30 },
-      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
-      5.0
-    );
-    tl.to('#logo-df',
-      { opacity: 0, x: -22, duration: 0.35, ease: 'power2.in' },
-      6.5
-    );
-    tl.fromTo('#card-3',
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-      5.0
-    );
-    tl.to('#card-3',
-      { opacity: 0, y: -22, duration: 0.35, ease: 'power2.in' },
-      6.5
+    tl.to('#experience-roadmap',
+      { opacity: 0, yPercent: -8, duration: 0.45, ease: 'power2.in' },
+      9.46
     );
 
-    /* ── Track 6: Project Group A — Splink, AWAS, MyMurid (3 cards) ───── */
-    tl.fromTo('#project-group-a',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
-      7.0
+    /* ── Track 5: Projects — intro, then one white page per project ────── */
+    tl.fromTo('#projects-intro',
+      { opacity: 0, yPercent: 8 },
+      { opacity: 1, yPercent: 0, duration: 0.46, ease: 'power2.out' },
+      9.52
     );
-    tl.to('#project-group-a',
-      { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' },
-      9.0
+    tl.to('.projects-intro__letter',
+      {
+        opacity: 0,
+        x(index) {
+          const side = index % 4 < 2 ? -1 : 1;
+          return side * (220 + (index % 7) * 46);
+        },
+        y(index) {
+          const lanes = [-280, -190, -105, -28, 64, 150, 238, 315];
+          return lanes[index % lanes.length];
+        },
+        rotation(index) {
+          const side = index % 4 < 2 ? -1 : 1;
+          return side * (18 + (index % 6) * 9);
+        },
+        scale(index) {
+          return index % 5 === 0 ? 0.78 : 1.08;
+        },
+        filter: 'blur(12px)',
+        duration: 0.58,
+        stagger: {
+          each: 0.012,
+          from: 'center',
+        },
+        ease: 'expo.in',
+      },
+      9.96
+    );
+    tl.to('#projects-intro',
+      { opacity: 0, yPercent: -4, duration: 0.34, ease: 'power2.in' },
+      10.34
     );
 
-    /* ── Track 7: Project Group B — FSM, Analytics, BND (3 cards) ──────── */
-    tl.fromTo('#project-group-b',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
-      10.0
+    tl.fromTo('#project-1',
+      { opacity: 0, yPercent: 14, clipPath: 'inset(0% 0% 100% 0%)' },
+      {
+        opacity: 1,
+        yPercent: 0,
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 0.54,
+        ease: 'power4.out',
+      },
+      10.33
     );
-    tl.to('#project-group-b',
-      { opacity: 0, y: -30, duration: 0.4, ease: 'power2.in' },
-      12.0
+    tl.to('#project-1 .project-page__visual',
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        rotation: 0,
+        scale: 1,
+        duration: 0.62,
+        ease: 'expo.out',
+      },
+      10.38
+    );
+    tl.to('#project-1 .project-page__content > *',
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.38,
+        stagger: 0.045,
+        ease: 'power3.out',
+      },
+      10.47
+    );
+    tl.to('#project-1',
+      { opacity: 0, yPercent: -10, duration: 0.45, ease: 'power2.in' },
+      11.85
     );
 
-    /* ── Track 8: Card 11 — Get In Touch (pins and stays) ──────────────── */
+    [
+      ['#project-2', 12.25],
+      ['#project-3', 14.0],
+      ['#project-4', 15.75],
+    ].forEach(([selector, start]) => {
+      tl.fromTo(selector,
+        { opacity: 0, yPercent: 12 },
+        { opacity: 1, yPercent: 0, duration: 0.5, ease: 'power2.out' },
+        start
+      );
+      tl.to(selector,
+        { opacity: 0, yPercent: -10, duration: 0.45, ease: 'power2.in' },
+        start + 1.35
+      );
+    });
+
+    /* ── Track 7: Card 11 — Get In Touch (pins and stays) ──────────────── */
     tl.fromTo('#card-11',
       { opacity: 0, y: 40 },
       { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
-      13.0
+      17.95
     );
   }
 
@@ -375,7 +556,7 @@
       resizeTimer = setTimeout(resizeCanvas, 120);
     });
 
-    // ── Begin preloading all 240 frames ──────────────────────────────────
+    // ── Begin preloading all frames ──────────────────────────────────────
     preloadImages(
 
       // onProgress — update the loader UI

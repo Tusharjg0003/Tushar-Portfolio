@@ -1,115 +1,104 @@
 Tushar Jaggi
-+60 12 239 0357· tushar.jaggi0003@gmail.com· LinkedIn
++60 12 239 0357 | tushar.jaggi0003@gmail.com | LinkedIn
 Profile
-Computer Science graduate from Monash University specializing in Data Science. Inventor-minded problem solver who
-transforms complex ideas into production-ready digital solutions. Expert in full-stack web development, predictive modeling,
-and scalable data pipelines. Proven track record in optimizing utility management simulations, healthcare analytics, and
-high-performance 3D web applications.
-
+Computer Science graduate specializing in Data Science with experience across full-stack development, data engineering, machine
+learning, simulation systems, and cloud-based analytics. Built production-facing React platforms, AWS data pipelines, no-code
+healthcare ML workflows, and decision-support systems with measurable improvements in performance, storage efficiency, and user
+accessibility.
 Technical Skills
-Languages/Web: Python (Data Science Stack), R, SQL, Java, TypeScript, JavaScript (ES6+), PHP, HTML/CSS
-Frontend/Graphics: React.js, Three.js (WebGL Rendering), Tailwind CSS, Bootstrap, Google Maps API
-Backend/Database: Node.js, Prisma ORM, MongoDB (NoSQL), PostgreSQL, MySQL, REST APIs
-Data Engineering/ML: Apache Spark, Apache Kafka, Scikit-learn, Pandas, NumPy, Time-Series Analysis
-Cloud/Infrastructure: AWS (S3, Redshift, QuickSight, EC2), Git, Docker, CI/CD, Linux/macOS
-
+Languages: Python, R, SQL, Java, TypeScript, JavaScript, PHP, HTML/CSS
+Data/ML: Pandas, NumPy, Scikit-learn, Spark, Kafka, Time-Series Analysis, Tableau, Vega-Lite, QuickSight
+Full-Stack: React.js, Node.js, REST APIs, Prisma ORM, PostgreSQL, MySQL, MongoDB, Firebase
+Cloud/Tools: AWS S3, Glue, Redshift, EC2, Docker, Git, CI/CD, Linux/macOS, Google Maps API, Three.js
 Work Experience
-Digital Futures Freelance Full-Stack Developer Riyadh, Saudi Arabia (Remote)
+Monash University Malaysia
+Research Assistant
+Subang Jaya, Malaysia
+Jun 2026 – Present
+• Supporting a data-driven building energy management research project using hybrid battery and thermal storage with
+online/offline reinforcement learning.
+• Building reproducible data pipelines integrating building energy, weather, and electricity price datasets for simulation-based
+energy management experiments.
+• Implementing storage dynamics, rule-based control, model predictive control, and RL evaluation workflows for
+benchmarking energy cost, peak demand, and storage utilisation.
+Digital Futures
+Freelance Full-Stack Developer
+Riyadh, Saudi Arabia / Remote
 Feb 2026 – Present
-– Developing a modular Water Management System focused on optimizing resource allocation through advanced
-simulation and entity management.
-– Engineered the Production Module to simulate water demand fulfillment; created complex logic to model the interplay
-between available treatment plants, pump capacities, and variable demand scenarios.
-– Built the Dispatching Module in React, providing a centralized interface to manage and track critical entities
-(pumps, reservoirs, valves) across the water distribution network.
-– Optimized frontend state management to handle real-time simulation updates, reducing UI re-rendering latency by 25%
-for complex network visualizations.
-– Leveraging MongoDB to store high-fidelity infrastructure metadata, enabling rapid lookups and entity status tracking
-across the distribution system.
-
-
-Universiti Malaya Kuala Lumpur, Malaysia
-
-Freelance Data Scientist Jan 2026 – March 2026
-– Architected and engineered HDAS (Healthcare Data Analysis System), a no-code Machine Learning platform
-designed to democratize data science for healthcare students and medical professionals.
-– Implemented 16 Machine Learning algorithms (14 Supervised, 2 Unsupervised) allowing non-technical users to
-perform complex predictive modeling and forecasting without writing code.
-– Developed an automated data cleaning and detection engine, enabling users to preprocess and sanitize clinical
-datasets in seconds through a streamlined, click-based interface.
-– Integrated high-fidelity interactive data visualizations and charts, facilitating the direct export of insights for use in
-professional medical reports and academic research.
-– Optimized the platform’s accessibility to bridge the technical gap for non-IT backgrounds, focusing on intuitive UX for
-analyzing high-dimensional healthcare datasets.
-
-
-ZUS Coffee Kuala Lumpur, Malaysia
-
-Data Engineering Intern (Inaugural Tech Intern) Nov 2024 – Feb 2025
-– Selected as the first-ever technology intern at ZUS Coffee, contributing to the foundational design of the company’s
-AWS cloud infrastructure and data strategy.
-– Engineered an automated inventory management system to predict coffee bean consumption across all outlets, utilizing
-ETL/ELT workflows to prevent stock-outs and reduce waste from over-ordering.
-– Developed and optimized data pipelines using AWS Glue and S3, migrating retail datasets to Apache Parquet to
-reduce storage footprint by 25%.
-– Enhanced Amazon Redshift performance through optimized SQL distribution keys, accelerating pipeline execution by
-35%, and visualized key metrics via AWS QuickSight dashboards.
-
-
-Splink Social Sdn.Bhd Freelance Web Developer Kuala Lumpur, Malaysia
-Jan 2026 – Present
-– Architected and deployed a high-performance promotional web platform using React and Three.js, featuring immersive
-3D styling to drive brand engagement for a university sports management ecosystem.
-– Developed a comprehensive Admin Dashboard for university stakeholders, enabling real-time oversight of club activities,
-event lifecycles, and participation metrics through advanced data visualization and interactive charts.
-– Engineered a scalable backend integration using Firebase to manage lead generation and user acquisition data,
-streamlining the conversion pipeline for interested university and private clubs.
-– Optimized 3D rendering and state management to ensure cross-platform compatibility, supporting the live pilot phase
-currently active across multiple Malaysian universities and private athletic organizations.
-– Designed intuitive UI/UX workflows for university admins to monitor ”Active vs. Inactive” club status and synchronized
-calendars, improving operational transparency for campus sports departments.
-
+• Developing a modular Water Management System for resource allocation, production simulation, and infrastructure entity
+management.
+• Engineered simulation logic for treatment plants, pump capacities, reservoirs, and demand scenarios to support water network
+planning.
+• Built React-based dispatching interfaces for pumps, reservoirs, valves, and network entities; optimized state management to
+reduce UI re-rendering latency by 25%.
+Splink Social Sdn. Bhd.
+Kuala Lumpur, Malaysia
+Freelance Web Developer
+Jan 2026 – May 2026
+• Built a React and Three.js promotional platform with immersive 3D styling for a university sports management ecosystem.
+• Developed an admin dashboard for club activity, event lifecycle, participation metrics, lead capture, and active/inactive club
+tracking.
+• Integrated Firebase workflows and optimized 3D rendering for cross-device pilot usage across Malaysian universities and private
+clubs.
+Universiti Malaya
+Freelance Data Scientist
+Kuala Lumpur, Malaysia
+Nov 2025 – Mar 2026
+• Architected HDAS, a no-code healthcare machine learning platform for students and medical professionals without
+programming backgrounds.
+• Implemented 16 machine learning algorithms and automated data cleaning workflows for guided clinical dataset preprocessing
+and modelling.
+• Built interactive visualizations and report-ready outputs to support healthcare analytics, academic research, and
+high-dimensional dataset exploration.
+ZUS Coffee
+Kuala Lumpur, Malaysia
+Data Engineering Intern
+Nov 2024 – Feb 2025
+• Selected as the company’s first technology intern, contributing to AWS cloud infrastructure and retail data strategy.
+• Built AWS Glue and S3 ETL/ELT pipelines for inventory analytics; migrated datasets to Apache Parquet, reducing storage
+footprint by 25%.
+• Optimized Amazon Redshift SQL and distribution keys, improving pipeline execution by 35%; delivered QuickSight
+dashboards for key business metrics.
 Education
-Monash University Subang Jaya, Malaysia
-Bachelor of Computer Science in Data Science — CGPA: 3.845 Feb 2023 – Nov 2025
-
-Taylor’s College Subang Jaya, Malaysia
-South Australian Certificate of Education — ATAR: 94.85 Feb 2022 – Nov 2022
-
-St. John’s Institution Secondary School — SPM Results: 9As Kuala Lumpur, Malaysia
-2015 – 2020
-
-
-Projects
-
-Big Data Stream Processing – AWAS Case Study Big Data Management and Processing
 Monash University
-– Designed a real-time pipeline using Kafka and Spark Structured Streaming to process thousands of traffic sensor
-events per second.
-for traffic analytics.
-
-MyMurid – Student Meal Pre-Order App (Mentor) Technical Mentor
-– Implemented Watermarking and stateful processing to handle out-of-order data, maintaining exactly-once semantics
-China-ASEAN Quest
-– Led the development of a pre-order system that reduced canteen wait times by 70% via optimized order-batching
-algorithms; app is currently live in high schools.
-– Won 1st Runner-Up at the China–ASEAN Innovation Quest 2025 for social impact and technical execution.
-
-Field Service Management System Monash University
+Bachelor of Computer Science in Data Science | CGPA: 3.845
+Taylor’s College
+South Australian Certificate of Education | ATAR: 94.85
+Selected Projects
+Subang Jaya, Malaysia
+Feb 2023 – Nov 2025
+Subang Jaya, Malaysia
+Feb 2022 – Nov 2022
+Field Service Management System
 Final Year Project
-– Developed a web-based FSM platform with dynamic scheduling and Google Maps API integration for real-time
-routing and technician tracking.
-– Utilized Prisma ORM with PostgreSQL to ensure a type-safe backend with low-latency data access.
-Global Health & Food Analytics Dashboards Monash University
-Data Visualization Project
-– Developed interactive Tableau dashboards analyzing Food KPI fluctuations across Asia, identifying critical trends in
-regional food security and supply chain efficiency.
-– Engineered a geospatial analysis platform using Vega-Lite to visualize global obesity prevalence, implementing
-Choropleth maps and interactive filtering to highlight socio-economic correlations.
-
-BND Global Clothing (Breaking Norms Daily) Personal Project
+Maps API routing.
+workflow management.
+Monash University
+• Developed a web-based field service platform with dynamic scheduling, job management, technician assignment, and Google
+• Used Prisma ORM and PostgreSQL to build a type-safe backend supporting low-latency data access and reliable service
+Big Data Stream Processing – AWAS Case Study
+Monash University
+Kafka, Spark Structured Streaming
+• Designed a real-time traffic analytics pipeline using Kafka and Spark Structured Streaming to process high-volume traffic
+sensor events.
+• Implemented watermarking and stateful processing to handle out-of-order data while maintaining reliable event-time
+analytics.
+MyMurid – Student Meal Pre-Order App
+China–ASEAN Innovation Quest
+Technical Mentor
+• Mentored development of a school meal pre-order system that reduced canteen wait times by 70% through order batching and
+workflow optimization.
+• Won 1st Runner-Up at the China–ASEAN Innovation Quest 2025 for social impact, usability, and technical execution.
+Global Health & Food Analytics Dashboards
+Monash University
+Tableau, Vega-Lite, Data Visualization
+• Built interactive Tableau dashboards to analyze food security KPI trends across Asia and identify regional supply chain
+patterns.
+• Created Vega-Lite geospatial visualizations using choropleth maps, filtering, and interactive views to explore global obesity and
+socio-economic relationships.
+BND Global Clothing – Breaking Norms Daily
+Personal Project
 Founder & Creative Director
-– Founded a community-centric streetwear brand focused on social impact, managing end-to-end operations from design to
-digital marketing.
-– Collaborated with a regional NGO to donate a portion of profits, successfully facilitating food security programs that
-provided meals to 100 underprivileged families.
+• Founded a social-impact streetwear brand and managed end-to-end operations across product design, digital marketing,
+and community partnerships.
+• Collaborated with a regional NGO to support food security programs, helping provide meals to 100 underprivileged families.

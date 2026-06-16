@@ -91,190 +91,235 @@
            opacity and y-translation via scroll scrub.
       ════════════════════════════════════════ -->
 
-      <!-- ── Company logos (hidden by GSAP until their card appears) ──────── -->
+      <!-- ── Company logo showcase: visible until the Work Experience reveal ── -->
+      <section id="logo-showcase" aria-label="Companies worked with">
+        <img class="company-logo company-logo--zus" src="logo/Zus_Coffee_2025_logo.png" alt="ZUS Coffee" draggable="false" />
+        <div class="company-logo-label company-logo-label--zus">
+          <span>Zuspresso</span>
+          <span>(M) Sdn</span>
+        </div>
+        <img class="company-logo company-logo--um" src="logo/Universiti_Malaya_logo.png" alt="Universiti Malaya" draggable="false" onerror="this.style.visibility='hidden'" />
+        <img class="company-logo company-logo--monash" src="logo/monash_logo.png" alt="Monash University" draggable="false" onerror="this.style.visibility='hidden'" />
+        <img class="company-logo company-logo--df" src="logo/Digital_Futures_logo.png" alt="Digital Futures" draggable="false" onerror="this.style.visibility='hidden'" />
+        <div class="company-logo-label company-logo-label--df">
+          <span>Digital Futures</span>
+          <span>Saudi Arabia</span>
+        </div>
+        <img class="company-logo company-logo--splink" src="logo/Splink_Social_logo.png" alt="Splink Social" draggable="false" onerror="this.style.visibility='hidden'" />
+        <div class="company-logo-label company-logo-label--splink">
+          <span>Splink</span>
+          <span>Sdn.Bhd</span>
+        </div>
+        <img class="company-logo company-logo--vurloe" src="logo/vurloe logo.jpeg" alt="Vurloe" draggable="false" onerror="this.style.visibility='hidden'" />
+        <div class="company-logo-label company-logo-label--vurloe">
+          <span>VURLOE</span>
+          <span>SDN. BHD.</span>
+        </div>
+      </section>
 
-      <!-- ZUS Coffee logo · synced with Card 1 -->
-      <img id="logo-zus" src="logo/Zus_Coffee_2025_logo.png" alt="ZUS Coffee" draggable="false" />
+      <div id="company-caption" aria-hidden="true">
+        THE COMPANIES BEHIND THE CURVE
+      </div>
 
-      <!-- Universiti Malaya logo · synced with Card 2 -->
-      <img id="logo-um" src="logo/Universiti_Malaya_logo.png" alt="Universiti Malaya" draggable="false" onerror="this.style.visibility='hidden'" />
+      <div id="work-experience-reveal" aria-hidden="true">
+        <h2>BUT AS WHAT?</h2>
+      </div>
 
-      <!-- Digital Futures logo is embedded inside Card 3 -->
+      <section id="experience-roadmap" aria-label="Work experience roadmap">
+        <div class="roadmap-header">
+          <h2>From data pipelines to live systems.</h2>
+        </div>
 
-      <!-- Splink Social logo is now embedded inside project-group-a / card-4 -->
+        <div class="roadmap-flow">
+          <div class="roadmap-line"></div>
+          <article class="roadmap-step roadmap-step--zus" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
+            <img class="roadmap-step__logo" src="logo/Zus_Coffee_2025_logo.png" alt="" draggable="false" />
+            <span class="roadmap-step__date">Nov 2024 - Feb 2025</span>
+            <h3>ZUS Coffee</h3>
+            <p>Data Engineering Intern</p>
+            <strong>AWS cloud foundations, ETL pipelines, inventory prediction.</strong>
+            <div class="roadmap-step__details">
+              <span>First technology intern contributing to retail data infrastructure and business reporting.</span>
+              <ul class="roadmap-detail-list">
+                <li>Built AWS Glue and S3 ETL/ELT pipelines for inventory analytics.</li>
+                <li>Migrated retail datasets to Apache Parquet, reducing storage footprint by 25%.</li>
+                <li>Optimized Redshift SQL and distribution keys, improving execution by 35%.</li>
+              </ul>
+              <div class="roadmap-proof">
+                <span>AWS Glue</span><span>S3</span><span>Redshift</span><span>QuickSight</span>
+              </div>
+            </div>
+          </article>
 
+          <article class="roadmap-step roadmap-step--um" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
+            <img class="roadmap-step__logo" src="logo/Universiti_Malaya_logo.png" alt="" draggable="false" />
+            <span class="roadmap-step__date">Nov 2025 - Mar 2026</span>
+            <h3>Universiti Malaya</h3>
+            <p>Freelance Data Scientist</p>
+            <strong>No-code healthcare ML platform, 16 algorithms, clinical analytics UX.</strong>
+            <div class="roadmap-step__details">
+              <span>Built HDAS to make healthcare machine learning usable for students and medical professionals without coding backgrounds.</span>
+              <ul class="roadmap-detail-list">
+                <li>Implemented 16 machine learning algorithms for guided clinical modelling.</li>
+                <li>Created automated data cleaning workflows for clinical dataset preprocessing.</li>
+                <li>Produced interactive visualizations and report-ready analytics outputs.</li>
+              </ul>
+              <div class="roadmap-proof">
+                <span>Scikit-learn</span><span>Data Cleaning</span><span>Healthcare ML</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step roadmap-step--splink" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
+            <img class="roadmap-step__logo" src="logo/Splink_Social_logo.png" alt="" draggable="false" />
+            <span class="roadmap-step__date">Jan 2026 - May 2026</span>
+            <h3>Splink Social</h3>
+            <p>Freelance Web Developer</p>
+            <strong>React and Three.js platform, admin dashboards, Firebase pipeline.</strong>
+            <div class="roadmap-step__details">
+              <span>Created a production-facing sports ecosystem platform with immersive web presentation and operational admin tooling.</span>
+              <ul class="roadmap-detail-list">
+                <li>Built the promotional platform with React and Three.js visual styling.</li>
+                <li>Developed admin workflows for events, club activity, participation metrics, and active/inactive tracking.</li>
+                <li>Integrated Firebase workflows for lead capture and pilot usage across clubs.</li>
+              </ul>
+              <div class="roadmap-proof">
+                <span>React</span><span>Three.js</span><span>Firebase</span><span>Dashboard</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step roadmap-step--df" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
+            <img class="roadmap-step__logo" src="logo/Digital_Futures_logo.png" alt="" draggable="false" />
+            <span class="roadmap-step__date">Feb 2026 - Present</span>
+            <h3>Digital Futures</h3>
+            <p>Freelance Full-Stack Developer</p>
+            <strong>Water management simulation, dispatching modules, real-time systems UI.</strong>
+            <div class="roadmap-step__details">
+              <span>Developing decision-support software for planning and managing complex water infrastructure networks.</span>
+              <ul class="roadmap-detail-list">
+                <li>Engineered simulation logic for treatment plants, pump capacities, reservoirs, and demand scenarios.</li>
+                <li>Built React dispatching interfaces for pumps, valves, reservoirs, and network entities.</li>
+                <li>Optimized frontend state management, reducing UI re-rendering latency by 25%.</li>
+              </ul>
+              <div class="roadmap-proof">
+                <span>React</span><span>Simulation</span><span>MongoDB</span><span>25% faster UI</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="roadmap-step roadmap-step--monash" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
+            <img class="roadmap-step__logo roadmap-step__logo--arms" src="logo/Arms_of_Monash_University.svg" alt="" draggable="false" />
+            <span class="roadmap-step__date">Jun 2026 - Present</span>
+            <h3>Monash University Malaysia</h3>
+            <p>Research Assistant</p>
+            <strong>Energy management research, hybrid storage simulation, RL and MPC evaluation.</strong>
+            <div class="roadmap-step__details">
+              <span>Supporting data-driven building energy management research with hybrid battery and thermal storage systems.</span>
+              <ul class="roadmap-detail-list">
+                <li>Building reproducible pipelines for energy, weather, and electricity price datasets.</li>
+                <li>Implementing storage dynamics, rule-based control, MPC, and RL evaluation workflows.</li>
+                <li>Benchmarking energy cost, peak demand, and storage utilisation across experiments.</li>
+              </ul>
+              <div class="roadmap-proof">
+                <span>Energy Data</span><span>MPC</span><span>RL</span><span>Simulation</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <!-- ════════════════════════════════════════
-           WORK EXPERIENCE CARDS  (cards 1 – 4)
+           PROJECT SECTION
+           Each project receives its own white vertical scroll page.
       ════════════════════════════════════════ -->
+      <section id="projects-intro" aria-hidden="true">
+        <h2>Projects I built along the way.</h2>
+      </section>
 
-      <!-- Card 1 · Data Engineer · ZUS Coffee -->
-      <article class="glass-card" id="card-1" aria-label="ZUS Coffee card">
-        <span class="card-meta">Nov 2024 – Feb 2025 · Kuala Lumpur</span>
-        <span class="card-eyebrow">Data Engineer</span>
-        <h2 class="card-title">ZUS Coffee × AWS</h2>
-        <ul class="card-bullets">
-          <li>Selected as inaugural tech intern — designed AWS cloud infrastructure and data strategy</li>
-          <li>Migrated retail datasets to Apache Parquet via AWS Glue &amp; S3, cutting storage by 25%</li>
-          <li>Accelerated Amazon Redshift query performance by 35% with optimized distribution keys</li>
-          <li>Visualized key metrics via AWS QuickSight dashboards for cross-functional stakeholders</li>
-        </ul>
-        <div class="card-tags">
-          <span>AWS Glue</span><span>Apache Parquet</span><span>Redshift</span><span>QuickSight</span>
-        </div>
-      </article>
+      <section id="projects-scroll" aria-label="Projects">
 
-      <!-- Card 2 · No-Code ML · Universiti Malaya -->
-      <article class="glass-card" id="card-2" aria-label="HDAS Universiti Malaya card">
-        <span class="card-meta">Jan 2026 – Mar 2026 · Kuala Lumpur</span>
-        <span class="card-eyebrow">No-Code ML Platform</span>
-        <h2 class="card-title">HDAS — Universiti Malaya</h2>
-        <ul class="card-bullets">
-          <li>Architected HDAS — a no-code ML platform democratizing data science for healthcare</li>
-          <li>Implemented 16 ML algorithms (14 supervised, 2 unsupervised) for non-technical users</li>
-          <li>Built automated data cleaning engine for rapid clinical dataset preprocessing</li>
-          <li>Integrated interactive visualizations enabling direct export to medical reports</li>
-        </ul>
-        <div class="card-tags">
-          <span>Python</span><span>Scikit-learn</span><span>React</span><span>MongoDB</span>
-        </div>
-      </article>
-
-      <!-- Digital Futures logo · floats above card-3 on the left, synced by GSAP -->
-      <img id="logo-df" src="logo/Digital_Futures_logo.png" alt="Digital Futures" draggable="false" onerror="this.style.visibility='hidden'" />
-
-      <!-- Card 3 · Water Management · Digital Futures -->
-      <article class="glass-card glass-card--wide" id="card-3" aria-label="Digital Futures card">
-        <span class="card-meta">Feb 2026 – Present · Riyadh (Remote)</span>
-        <span class="card-eyebrow">Water Management</span>
-        <h2 class="card-title">Digital Futures</h2>
-        <ul class="card-bullets card-bullets--grid">
-          <li>Developing modular Water Management System for optimized resource allocation via simulation</li>
-          <li>Engineered Production Module modelling treatment plants, pump capacities &amp; demand</li>
-          <li>Built React Dispatching Module — centralized control for pumps, reservoirs, valves</li>
-          <li>Reduced UI re-rendering latency by 25% through optimized frontend state management</li>
-        </ul>
-        <div class="card-tags">
-          <span>React</span><span>MongoDB</span><span>Node.js</span><span>TypeScript</span>
-        </div>
-      </article>
-
-      <!-- ════════════════════════════════════════
-           PROJECT SECTION  (groups A & B)
-           Cards 4-6 appear together, then 7-9
-      ════════════════════════════════════════ -->
-
-      <!-- Project Group A · Splink Social, AWAS, MyMurid -->
-      <div id="project-group-a" class="project-group">
-        <p class="projects-label">Projects</p>
-        <div class="project-row">
-
-          <!-- Card 4 · Splink Social -->
-          <article class="glass-card glass-card--dark" id="card-4" aria-label="Splink Social card">
-            <img class="card-inline-logo" src="logo/Splink_Social_logo.png" alt="Splink Social" onerror="this.style.display='none'" />
-            <span class="card-meta">Jan 2026 – Present · Kuala Lumpur</span>
-            <span class="card-eyebrow">Interactive Web</span>
-            <h2 class="card-title">Splink Social</h2>
-            <ul class="card-bullets">
-              <li>Architected React + Three.js promotional platform for a university sports ecosystem</li>
-              <li>Built Admin Dashboard with real-time club activity &amp; event lifecycle visualization</li>
-              <li>Engineered Firebase backend for lead generation and user acquisition pipeline</li>
-              <li>Live pilot active across multiple Malaysian universities &amp; private clubs</li>
+        <article class="project-page project-page--mymurid" id="project-1" aria-label="MyMurid technical mentor project">
+          <div class="project-page__index">01 / 04</div>
+          <div class="project-page__visual">
+            <img src="images/mymurid.png" alt="MyMurid student meal pre-order app preview" />
+          </div>
+          <div class="project-page__content">
+            <span class="project-page__meta">Technical Mentor · China-ASEAN Innovation Quest</span>
+            <h2>MyMurid</h2>
+            <p>School meal pre-order product shaped around order batching, smoother canteen operations, and measurable student wait-time reduction.</p>
+            <ul class="project-page__points">
+              <li>Reduced canteen wait times by 70%</li>
+              <li>Mentored product and workflow decisions for school operations</li>
+              <li>Won 1st Runner-Up for social impact, usability, and execution</li>
             </ul>
-            <div class="card-tags">
-              <span>Three.js</span><span>React</span><span>Firebase</span><span>WebGL</span>
+            <div class="project-page__tags">
+              <span>Technical Mentor</span><span>Workflow Design</span><span>Order Batching</span><span>Product</span>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- Card 5 · AWAS Stream Processing -->
-          <article class="glass-card glass-card--dark" id="card-5" aria-label="AWAS Big Data card">
-            <span class="card-meta">Academic · Monash University</span>
-            <span class="card-eyebrow">Big Data</span>
-            <h2 class="card-title">AWAS Stream Processing</h2>
-            <ul class="card-bullets">
-              <li>Designed real-time Kafka + Spark Structured Streaming pipeline for traffic analytics</li>
-              <li>Processed thousands of traffic sensor events per second at production throughput</li>
-              <li>Implemented watermarking &amp; stateful processing for out-of-order data handling</li>
-              <li>Maintained exactly-once semantics across the full distributed pipeline</li>
+        <article class="project-page project-page--awas" id="project-2" aria-label="AWAS Stream Processing project">
+          <div class="project-page__index">02 / 04</div>
+          <div class="project-page__visual">
+            <img src="images/AWAS.png" alt="AWAS Stream Processing project preview" />
+          </div>
+          <div class="project-page__content">
+            <span class="project-page__meta">Monash University · Kafka and Spark Structured Streaming</span>
+            <h2>AWAS Stream Processing</h2>
+            <p>Real-time traffic analytics pipeline designed to process high-volume sensor events while keeping event-time analytics reliable.</p>
+            <ul class="project-page__points">
+              <li>Kafka ingestion and Spark Structured Streaming processing</li>
+              <li>Watermarking for late and out-of-order sensor events</li>
+              <li>Stateful processing for reliable traffic analytics windows</li>
             </ul>
-            <div class="card-tags">
-              <span>Apache Kafka</span><span>Spark</span><span>Python</span><span>Streaming</span>
+            <div class="project-page__tags">
+              <span>Kafka</span><span>Spark</span><span>Streaming</span><span>Event Time</span>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- Card 6 · MyMurid -->
-          <article class="glass-card glass-card--dark" id="card-6" aria-label="MyMurid card">
-            <span class="card-meta">1st Runner-Up · China–ASEAN Innovation Quest 2025</span>
-            <span class="card-eyebrow">Award-Winning App</span>
-            <h2 class="card-title">MyMurid</h2>
-            <ul class="card-bullets">
-              <li>Built student meal pre-order system reducing canteen wait times by 70%</li>
-              <li>Designed order-batching algorithms for high-volume school operations</li>
-              <li>Won 1st Runner-Up at China–ASEAN Innovation Quest 2025</li>
-              <li>App currently live and operational across multiple high schools</li>
+        <article class="project-page project-page--fsm" id="project-3" aria-label="Field Service Management System project">
+          <div class="project-page__index">03 / 04</div>
+          <div class="project-page__visual">
+            <img src="images/fsms.png" alt="Field Service Management System project preview" />
+          </div>
+          <div class="project-page__content">
+            <span class="project-page__meta">Final Year Project · Monash University</span>
+            <h2>Field Service Management System</h2>
+            <p>Web-based field operations platform for dynamic scheduling, job management, technician assignment, and map-based routing.</p>
+            <ul class="project-page__points">
+              <li>Dynamic scheduling and workflow management for field-service jobs</li>
+              <li>Google Maps API routing for technician assignment and visibility</li>
+              <li>Type-safe backend using Prisma ORM and PostgreSQL</li>
             </ul>
-            <div class="card-tags">
-              <span>React</span><span>Node.js</span><span>Algorithms</span><span>Mobile</span>
+            <div class="project-page__tags">
+              <span>React</span><span>Prisma ORM</span><span>PostgreSQL</span><span>Google Maps API</span>
             </div>
-          </article>
+          </div>
+        </article>
 
-        </div><!-- /project-row -->
-      </div><!-- /project-group-a -->
-
-
-      <!-- Project Group B · FSM, Health Analytics, BND Global -->
-      <div id="project-group-b" class="project-group">
-        <p class="projects-label">Projects</p>
-        <div class="project-row">
-
-          <!-- Card 7 · Field Service Mgmt System -->
-          <article class="glass-card glass-card--dark" id="card-7" aria-label="Field Service Management card">
-            <span class="card-meta">Final Year Project · Monash University</span>
-            <span class="card-eyebrow">Final Year Project</span>
-            <h2 class="card-title">Field Service Mgmt System</h2>
-            <ul class="card-bullets">
-              <li>Developed web-based FSM platform with dynamic scheduling and technician tracking</li>
-              <li>Integrated Google Maps API for real-time routing and live field visibility</li>
-              <li>Built type-safe backend with Prisma ORM &amp; PostgreSQL for low-latency data access</li>
+        <article class="project-page project-page--bnd" id="project-4" aria-label="BND Global Clothing project">
+          <div class="project-page__index">04 / 04</div>
+          <div class="project-page__visual">
+            <img src="images/bnd.png" alt="BND Global Clothing brand project preview" />
+          </div>
+          <div class="project-page__content">
+            <span class="project-page__meta">Personal Project · Founder &amp; Creative Director</span>
+            <h2>BND Global Clothing</h2>
+            <p>Breaking Norms Daily is a social-impact streetwear brand built across product design, digital marketing, operations, and community partnerships.</p>
+            <ul class="project-page__points">
+              <li>Owned design, production, and digital marketing end to end</li>
+              <li>Built launch storytelling and community partnership workflows</li>
+              <li>Helped provide meals to 100 underprivileged families through an NGO collaboration</li>
             </ul>
-            <div class="card-tags">
-              <span>React</span><span>Prisma ORM</span><span>PostgreSQL</span><span>Google Maps</span>
-            </div>
-          </article>
-
-          <!-- Card 8 · Health & Food Analytics -->
-          <article class="glass-card glass-card--dark" id="card-8" aria-label="Health and Food Analytics card">
-            <span class="card-meta">Data Visualization · Monash University</span>
-            <span class="card-eyebrow">Data Visualization</span>
-            <h2 class="card-title">Health &amp; Food Analytics</h2>
-            <ul class="card-bullets">
-              <li>Built Tableau dashboards analyzing Food KPI fluctuations across Asia-Pacific</li>
-              <li>Identified critical trends in regional food security and supply chain efficiency</li>
-              <li>Vega-Lite geospatial platform with Choropleth maps for global obesity data</li>
-              <li>Interactive filtering across 50+ countries surfacing socio-economic correlations</li>
-            </ul>
-            <div class="card-tags">
-              <span>Tableau</span><span>Vega-Lite</span><span>Python</span><span>Geospatial</span>
-            </div>
-          </article>
-
-          <!-- Card 9 · BND Global Clothing -->
-          <article class="glass-card glass-card--dark" id="card-9" aria-label="BND Global Clothing card">
-            <span class="card-meta">Personal Project · Founder &amp; Creative Director</span>
-            <span class="card-eyebrow">Founder</span>
-            <h2 class="card-title">BND Global Clothing</h2>
-            <ul class="card-bullets">
-              <li>Founded Breaking Norms Daily — community-centric streetwear with social mission</li>
-              <li>Managed end-to-end: design, production, and digital marketing</li>
-              <li>NGO partnership: profits provided meals for 100 underprivileged families</li>
-            </ul>
-            <div class="card-tags">
+            <div class="project-page__tags">
               <span>Brand Strategy</span><span>E-commerce</span><span>Digital Marketing</span>
             </div>
-          </article>
+          </div>
+        </article>
 
-        </div><!-- /project-row -->
-      </div><!-- /project-group-b -->
+      </section>
 
 
       <!-- ════════════════════════════════════════

@@ -157,6 +157,26 @@ body {
   color: rgba(255, 255, 255, 0.9);
 }
 
+body.is-project-mode #site-header {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.88) 0%,
+    transparent 100%
+  );
+}
+
+body.is-project-mode .header-name {
+  color: rgba(11, 15, 20, 0.62);
+}
+
+body.is-project-mode .header-links a {
+  color: rgba(11, 15, 20, 0.48);
+}
+
+body.is-project-mode .header-links a:hover {
+  color: rgba(11, 15, 20, 0.86);
+}
+
 
 /* ═══════════════════════════════════════════════════════════════
    SCROLL PROGRESS BAR  (very top of viewport)
@@ -189,7 +209,7 @@ body {
    SCROLL CONTAINER  (sets total scroll height)
    ═══════════════════════════════════════════════════════════════ */
 #scroll-container {
-  height: 1400vh;
+  height: 2200vh;
   position: relative;
 }
 
@@ -213,6 +233,8 @@ body {
   left: 50%;
   transform: translate(-50%, -50%);
   display: block;
+  filter: grayscale(0) contrast(1) brightness(1);
+  will-change: filter;
   /* width/height set by JS to fit the frame's native aspect ratio;
      centered so letterbox/pillarbox space is equal on both sides */
 }
@@ -375,166 +397,674 @@ body {
   pointer-events: auto;
 }
 
-/* ── Brand logos ──────────────────────────────────────────── */
-
-/* ZUS Coffee logo (Card 1 · right card → logo on left) */
-#logo-zus {
+/* ── Company logo showcase ─────────────────────────────────── */
+#logo-showcase {
   position: absolute;
-  left: 14.5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: clamp(180px, 22vw, 300px);
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.company-logo {
+  --x: 50vw;
+  --y: 50vh;
+  --size: 180px;
+  --pop: 1;
+
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(var(--size), 86vw);
+  max-height: min(72vh, 760px);
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.18));
+  transform:
+    translate(-50%, -50%)
+    scale(var(--pop));
+  filter:
+    drop-shadow(0 22px 26px rgba(0, 0, 0, 0.22))
+    drop-shadow(0 5px 8px rgba(255, 255, 255, 0.30));
+  opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
-  z-index: 20;
 }
 
-/* Universiti Malaya logo (Card 2 · left card → logo on right) */
-#logo-um,
-/* Digital Futures logo (Card 3 · right card → logo on left) */
-#logo-df,
-/* Splink Social logo (Card 4 · left card → logo on right) */
-#logo-splink {
+.company-logo--zus {
+  --x: 20vw;
+  --y: 40vh;
+  --size: 228px;
+}
+
+.company-logo--um {
+  --x: 78vw;
+  --y: 38vh;
+  --size: 780px;
+}
+
+.company-logo--monash {
+  --x: 20vw;
+  --y: 38vh;
+  --size: 347px;
+}
+
+.company-logo--df {
+  --x: 20vw;
+  --y: 52vh;
+  --size: 732px;
+}
+
+.company-logo--splink {
+  --x: 78vw;
+  --y: 58vh;
+  --size: 420px;
+}
+
+.company-logo--vurloe {
+  --x: 20vw;
+  --y: 50vh;
+  --size: 248px;
+  border-radius: 18px;
+}
+
+.company-logo-label {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: clamp(130px, 15vw, 210px);
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.18));
+  left: 79vw;
+  top: 47vh;
+  z-index: 19;
+  transform: translate(-50%, -50%);
+  color: rgba(10, 10, 15, 0.78);
+  font-size: clamp(1.26rem, 2.52vw, 1.86rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 0.88;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: none;
+  opacity: 0;
   pointer-events: none;
-  will-change: transform, opacity;
-  z-index: 20;
+  will-change: opacity, transform;
 }
 
-#logo-um    { right: 1%; top: 0%; transform: none; width: clamp(390px, 45vw, 630px); }
-/* #logo-df — floats above card-3, left-aligned with the card edge */
-#logo-df {
+.company-logo-label span {
+  display: block;
+}
+
+.company-logo-label--df {
+  left: 75vw;
+  top: 59vh;
+  font-size: clamp(1.33rem, 2.65vw, 1.96rem);
+}
+
+.company-logo-label--zus {
+  font-size: clamp(2.52rem, 5.04vw, 3.72rem);
+}
+
+.company-logo-label--splink {
+  left: 22vw;
+  top: 58vh;
+  color: rgba(10, 10, 15, 0.78);
+  font-size: clamp(2.8rem, 6.4vw, 6rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 0.88;
+  text-align: left;
+}
+
+.company-logo-label--vurloe {
+  left: 78vw;
+  top: 54vh;
+  font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+  text-align: left;
+}
+
+#company-caption {
   position: absolute;
-  left: calc(50% - min(46vw, 550px));
-  transform: none;
-  /* bottom aligns just above the card: card bottom 4% + card ~18vh + small gap */
-  bottom: calc(4% + 18vh + 1.2rem);
-  width: clamp(140px, 18vw, 260px);
-  height: auto;
-  object-fit: contain;
-  pointer-events: none;
-  will-change: transform, opacity;
-  z-index: 20;
-}
-#logo-splink { right: 14.5%; }
-
-/* ── Card positions ────────────────────────────────────────── */
-
-/* Odd standalone cards — right side (card-3 has its own rule; 5,7,9 live in groups) */
-#card-1 {
-  right: 4.5%;
-  top: 16%;
-}
-
-/* Card 3 — wide, horizontally centred, pinned to bottom */
-#card-3 {
   left: 50%;
+  bottom: clamp(3.8rem, 7vh, 5.5rem);
+  z-index: 19;
+  width: min(92vw, 1180px);
   transform: translateX(-50%);
-  bottom: 4%;
-  top: auto;
-  width: min(92vw, 1100px);
-  padding: 0.55rem 1.4rem 0.6rem;
-  max-height: 42vh;
-  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 4vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.34),
+    0 0 28px rgba(110, 231, 247, 0.22),
+    0 18px 62px rgba(0, 0, 0, 0.46);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+#work-experience-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  display: grid;
+  place-items: center;
+  padding: 0 6vw;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#work-experience-reveal h2 {
+  max-width: 11ch;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(4.2rem, 13vw, 13rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.42),
+    0 2px 16px rgba(0, 0, 0, 0.34);
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   PROJECT GROUPS  (dark full-width content section)
+   WORK EXPERIENCE ROADMAP
    ═══════════════════════════════════════════════════════════════ */
-.project-group {
-  /* Full-screen overlay — sits on top of the canvas */
+#experience-roadmap {
   position: absolute;
   inset: 0;
+  z-index: 24;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(2rem, 5vh, 4rem);
+  padding: clamp(5rem, 9vh, 7rem) clamp(1.4rem, 6vw, 6rem) clamp(3rem, 7vh, 5rem);
+  background:
+    radial-gradient(circle at 18% 32%, rgba(110, 231, 247, 0.10), transparent 30%),
+    linear-gradient(180deg, rgba(6, 6, 10, 0.96), rgba(8, 9, 12, 0.985));
+  color: #ffffff;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+#experience-roadmap.is-active {
+  pointer-events: auto;
+}
+
+.roadmap-header {
+  max-width: 880px;
+}
+
+.roadmap-header h2 {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: clamp(2.6rem, 6.3vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.roadmap-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(0.75rem, 1.45vw, 1.35rem);
+}
+
+.roadmap-flow:has(.roadmap-step.is-expanded) .roadmap-step:not(.is-expanded) {
+  opacity: 0.52 !important;
+}
+
+.roadmap-line {
+  --line-progress: 0;
+
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%) scaleX(var(--line-progress));
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(110, 231, 247, 0.88), rgba(255, 255, 255, 0.72), rgba(244, 114, 182, 0.70));
+  box-shadow: 0 0 28px rgba(110, 231, 247, 0.24);
+  will-change: transform;
+}
+
+.roadmap-step {
+  position: relative;
+  min-height: 260px;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding: 6vh 4% 3vh;
-  background: rgba(5, 5, 8, 0.96);
-  backdrop-filter: blur(28px) saturate(130%);
-  -webkit-backdrop-filter: blur(28px) saturate(130%);
-  z-index: 20;
+  justify-content: center;
+  padding: clamp(1.1rem, 2vw, 1.55rem);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035));
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  cursor: pointer;
+  outline: none;
+  transition:
+    width 0.32s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    opacity 0.22s ease;
+  will-change: opacity, transform, width;
+  z-index: 1;
+}
+
+.roadmap-step:hover,
+.roadmap-step:focus-visible,
+.roadmap-step.is-expanded {
+  border-color: rgba(110, 231, 247, 0.35);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.055));
+}
+
+.roadmap-step:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(110, 231, 247, 0.18),
+    0 24px 80px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.roadmap-step.is-expanded {
+  width: min(680px, 48vw);
+  z-index: 5;
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.42),
+    0 0 36px rgba(110, 231, 247, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.roadmap-step--df.is-expanded,
+.roadmap-step--monash.is-expanded {
+  justify-self: end;
+}
+
+.roadmap-step::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  box-shadow:
+    0 0 0 8px rgba(110, 231, 247, 0.12),
+    0 0 28px rgba(110, 231, 247, 0.50);
+}
+
+.roadmap-step > * {
+  position: relative;
+  z-index: 1;
+}
+
+.roadmap-step__logo {
+  position: absolute;
+  left: 50%;
+  top: -4.25rem;
+  z-index: 2;
+  width: clamp(34px, 4vw, 58px);
+  max-height: 48px;
+  object-fit: contain;
+  opacity: 0.80;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+.roadmap-step__logo--wide {
+  width: clamp(70px, 7vw, 108px);
+}
+
+.roadmap-step__logo--arms {
+  width: clamp(38px, 3.5vw, 55px);
+  max-height: 55px;
+}
+
+.roadmap-step--um .roadmap-step__logo,
+.roadmap-step--df .roadmap-step__logo {
+  top: auto;
+  bottom: -4.25rem;
+  width: clamp(68px, 8vw, 116px);
+  max-height: 96px;
+}
+
+.roadmap-step--um .roadmap-step__logo {
+  width: clamp(48px, 5.6vw, 81px);
+  max-height: 67px;
+}
+
+.roadmap-step--zus,
+.roadmap-step--splink,
+.roadmap-step--monash {
+  margin-top: -3rem;
+}
+
+.roadmap-step--um,
+.roadmap-step--df {
+  margin-top: 3rem;
+}
+
+.roadmap-step__date {
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.roadmap-step h3 {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: clamp(1.45rem, 2.5vw, 2.45rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0;
+  margin-bottom: 0.55rem;
+}
+
+.roadmap-step p {
+  color: rgba(110, 231, 247, 0.84);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.roadmap-step strong {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+.roadmap-step__details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  transition:
+    max-height 0.32s ease,
+    opacity 0.22s ease,
+    margin-top 0.22s ease;
+}
+
+.roadmap-step__details span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+.roadmap-detail-list {
+  display: grid;
+  gap: 0.42rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.roadmap-detail-list li {
+  position: relative;
+  padding-left: 1rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.roadmap-detail-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(110, 231, 247, 0.84);
+  box-shadow: 0 0 10px rgba(110, 231, 247, 0.30);
+}
+
+.roadmap-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.95rem;
+  overflow: hidden;
+}
+
+.roadmap-proof span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.55rem;
+  padding: 0.24rem 0.52rem;
+  border: 1px solid rgba(110, 231, 247, 0.20);
+  border-radius: 999px;
+  background: rgba(110, 231, 247, 0.08);
+  color: rgba(202, 251, 255, 0.82);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.roadmap-step.is-expanded .roadmap-step__details {
+  max-height: 360px;
+  opacity: 1;
+  margin-top: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT PAGES  (white vertical scroll sequence)
+   ═══════════════════════════════════════════════════════════════ */
+#projects-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+#projects-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  align-items: center;
+  padding: clamp(5.2rem, 9vh, 7rem) clamp(1.4rem, 6vw, 6rem) clamp(2.5rem, 6vh, 4rem);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 252, 0.96));
+  color: #0b0f14;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+#projects-intro h2 {
+  max-width: 1080px;
+  color: rgba(11, 15, 20, 0.95);
+  font-size: clamp(2.8rem, 7.2vw, 7.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.projects-intro__letter {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+.project-page {
+  --project-accent: #0e7490;
+  --project-tint: #e8fbff;
+
+  position: absolute;
+  inset: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(330px, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  padding: clamp(5.2rem, 9vh, 7rem) clamp(1.4rem, 6vw, 6rem) clamp(2.5rem, 6vh, 4rem);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 62%, var(--project-tint) 100%);
+  color: #0b0f14;
+  overflow: hidden;
   pointer-events: none;
   will-change: transform, opacity;
 }
 
-.project-group.is-active {
+.project-page.is-active {
   pointer-events: auto;
 }
 
-.projects-label {
-  width: 100%;
-  text-align: center;
-  font-size: clamp(2.4rem, 6vw, 5rem);
+.project-page:nth-child(even) {
+  grid-template-columns: minmax(330px, 0.8fr) minmax(280px, 0.95fr);
+}
+
+.project-page:nth-child(even) .project-page__visual {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.project-page:nth-child(even) .project-page__content {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.project-page--awas   { --project-accent: #b45309; --project-tint: #fff7ed; }
+.project-page--mymurid { --project-accent: #be123c; --project-tint: #fff1f4; }
+.project-page--fsm    { --project-accent: #2563eb; --project-tint: #eff6ff; }
+.project-page--bnd    { --project-accent: #5b21b6; --project-tint: #f5f3ff; }
+
+.project-page__index {
+  position: absolute;
+  top: clamp(4.2rem, 7vh, 5.4rem);
+  right: clamp(1.4rem, 6vw, 6rem);
+  color: rgba(11, 15, 20, 0.34);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  margin-bottom: 4vh;
-  line-height: 1;
-  flex-shrink: 0;
+  letter-spacing: 0.18em;
 }
 
-.project-row {
-  display: flex;
-  gap: 1.5%;
-  align-items: stretch;
-  flex: 1;                   /* fill all remaining height */
-  min-height: 0;             /* allow flex children to shrink properly */
-}
-
-/* Cards inside project groups: override absolute positioning, fill height */
-.project-group .glass-card {
+.project-page__visual {
   position: relative;
-  flex: 1;
-  width: auto;
-  height: 100%;              /* stretch to fill .project-row height */
-  top: auto; left: auto; right: auto; bottom: auto;
-  transform: none;
-  background: rgba(16, 16, 22, 0.80);
-  border-color: rgba(255, 255, 255, 0.07);
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--project-tint);
   box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  background-image: none;
-  overflow-y: auto;
+    0 24px 80px rgba(15, 23, 42, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
 }
 
-/* Logo inside dark project card (Splink) */
-.project-group .card-inline-logo {
+.project-page__visual::before {
+  content: none;
+}
+
+.project-page__visual::after {
+  content: none;
+}
+
+.project-page__visual img {
+  width: 100%;
+  height: 100%;
   display: block;
-  height: clamp(28px, 3.5vh, 44px);
-  width: auto;
-  max-width: 120px;
-  object-fit: contain;
-  margin-bottom: 0.6rem;
-  opacity: 0.85;
+  object-fit: cover;
 }
 
-/* White text overrides for dark cards */
-.project-group .card-meta    { color: rgba(255, 255, 255, 0.28); }
-.project-group .card-eyebrow { color: var(--accent-cyan); }
-.project-group .card-eyebrow::before { background: var(--accent-cyan); }
-.project-group .card-title   { color: rgba(255, 255, 255, 0.92); }
-.project-group .card-bullets li        { color: rgba(255, 255, 255, 0.60); }
-.project-group .card-bullets li::before { color: var(--accent-cyan); }
-.project-group .card-tags span {
-  color: rgba(255, 255, 255, 0.40);
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.10);
+.project-page__content {
+  max-width: 620px;
 }
 
-/* Card 2 — left side */
-#card-2 {
-  left: 4.5%;
-  top: 16%;
+.project-page__meta {
+  display: block;
+  margin-bottom: 0.9rem;
+  color: var(--project-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.project-page h2 {
+  color: #0b0f14;
+  font-size: clamp(2.4rem, 5.6vw, 5.8rem);
+  font-weight: 750;
+  line-height: 0.96;
+  letter-spacing: 0;
+  margin-bottom: 1.15rem;
+}
+
+.project-page p {
+  max-width: 560px;
+  color: rgba(11, 15, 20, 0.68);
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+  line-height: 1.72;
+}
+
+.project-page__points {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.45rem 0 0;
+  padding: 0;
+}
+
+.project-page__points li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: rgba(11, 15, 20, 0.62);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.project-page__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--project-accent);
+}
+
+.project-page__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.7rem;
+}
+
+.project-page__tags span {
+  padding: 0.38rem 0.72rem;
+  border: 1px solid rgba(11, 15, 20, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: rgba(11, 15, 20, 0.56);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 /* Card 11 — full-viewport dark centred panel (CTA) */
@@ -648,21 +1178,6 @@ body {
   object-fit: contain;
   opacity: 0.88;
 }
-
-/* 2×2 bullet grid for wide cards */
-.card-bullets--grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 2rem;
-  row-gap: 0.12rem;
-  margin-top: 0.22rem;
-}
-
-#card-3 .card-meta    { margin-bottom: 0.2rem; font-size: 0.66rem; }
-#card-3 .card-eyebrow { margin-bottom: 0.3rem; font-size: 0.72rem; }
-#card-3 .card-title   { margin-bottom: 0.1rem; font-size: 1.35rem; }
-#card-3 .card-tags    { margin-top: 0.4rem; }
-#card-3 .card-bullets li { font-size: 0.88rem; line-height: 1.55; }
 
 /* Tech-stack pill tags */
 .card-tags {
@@ -808,45 +1323,230 @@ body {
     text-align: center;
   }
 
-  /* Push cards to bottom of screen, full width, no side offset. */
-  #card-1, #card-2 {
-    left: 6vw;
-    right: 6vw;
-    width: auto;
-    top: auto;
-    bottom: 22%;
+  .company-logo {
+    width: min(var(--size), 82vw);
+    max-height: 62vh;
   }
 
-  /* Card 3 on mobile: full width, bottom */
-  #card-3 {
-    left: 4vw;
-    right: 4vw;
-    width: auto;
-    transform: none;
-    bottom: 4%;
-    top: auto;
+  .company-logo--zus {
+    --x: 22vw;
+    --y: 38vh;
+    --size: 162px;
   }
 
-  /* Project groups on mobile: stack cards vertically, each auto height */
-  .project-group {
-    padding: 5vh 5% 3vh;
+  .company-logo--um {
+    --x: 78vw;
+    --y: 42vh;
+    --size: 462px;
+  }
+
+  .company-logo--monash {
+    --x: 22vw;
+    --y: 40vh;
+    --size: 208px;
+  }
+
+  .company-logo--df {
+    --x: 22vw;
+    --y: 52vh;
+    --size: 504px;
+  }
+
+  .company-logo--splink {
+    --x: 78vw;
+    --y: 58vh;
+    --size: 276px;
+  }
+
+  .company-logo--vurloe {
+    --x: 22vw;
+    --y: 50vh;
+    --size: 173px;
+    border-radius: 14px;
+  }
+
+  .company-logo-label {
+    left: 80vw;
+    top: 48vh;
+    font-size: clamp(0.89rem, 4.8vw, 1.2rem);
+    letter-spacing: 0;
+  }
+
+  .company-logo-label--df {
+    left: 75vw;
+    top: 58vh;
+    font-size: clamp(0.94rem, 5.04vw, 1.26rem);
+  }
+
+  .company-logo-label--zus {
+    font-size: clamp(1.78rem, 9.6vw, 2.4rem);
+  }
+
+  .company-logo-label--splink {
+    left: 23vw;
+    top: 58vh;
+    font-size: clamp(2.2rem, 12vw, 4.2rem);
+    letter-spacing: 0;
+  }
+
+  .company-logo-label--vurloe {
+    left: 78vw;
+    top: 54vh;
+    font-size: clamp(1.45rem, 8vw, 2.1rem);
+    text-align: left;
+  }
+
+  #company-caption {
+    bottom: clamp(3rem, 6vh, 4rem);
+    font-size: clamp(1.05rem, 5vw, 1.9rem);
+  }
+
+  #work-experience-reveal h2 {
+    font-size: clamp(3.4rem, 19vw, 6.8rem);
+  }
+
+  #experience-roadmap {
+    grid-template-rows: auto 1fr;
+    gap: 1.4rem;
+    padding: 5.25rem 5vw 2.2rem;
     overflow-y: auto;
   }
-  .projects-label {
-    font-size: clamp(1.8rem, 8vw, 3rem);
-    margin-bottom: 2.5vh;
-  }
-  .project-row {
-    flex-direction: column;
-    flex: none;
-    gap: 1rem;
-  }
-  .project-group .glass-card {
-    height: auto;
+
+  .roadmap-header h2 {
+    font-size: clamp(2.1rem, 11vw, 3.8rem);
   }
 
-  .card-bullets--grid {
+  .roadmap-flow {
     grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding-left: 1rem;
+  }
+
+  .roadmap-line {
+    left: 1rem;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+    transform: scaleY(var(--line-progress));
+    transform-origin: top center;
+  }
+
+  .roadmap-step,
+  .roadmap-step:nth-of-type(even),
+  .roadmap-step:nth-of-type(odd) {
+    width: 100%;
+    min-height: auto;
+    padding: 1rem 1rem 1rem 1.35rem;
+    transform: none;
+  }
+
+  .roadmap-step.is-expanded,
+  .roadmap-step--df.is-expanded,
+  .roadmap-step--monash.is-expanded {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .roadmap-step--zus,
+  .roadmap-step--um,
+  .roadmap-step--splink,
+  .roadmap-step--df,
+  .roadmap-step--monash {
+    margin-top: 0;
+  }
+
+  .roadmap-step::before {
+    left: 0;
+    top: 1.35rem;
+  }
+
+  .roadmap-step h3 {
+    font-size: clamp(1.35rem, 7vw, 2.2rem);
+  }
+
+  .roadmap-step__logo {
+    left: auto;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: clamp(32px, 10vw, 46px);
+    max-height: 42px;
+    transform: none;
+  }
+
+  .roadmap-step--um .roadmap-step__logo,
+  .roadmap-step--df .roadmap-step__logo {
+    top: 0.85rem;
+    bottom: auto;
+    width: clamp(64px, 20vw, 92px);
+    max-height: 84px;
+  }
+
+  .roadmap-step--um .roadmap-step__logo {
+    width: clamp(45px, 14vw, 64px);
+    max-height: 59px;
+  }
+
+  .roadmap-step__logo--wide {
+    width: clamp(68px, 24vw, 92px);
+  }
+
+  .roadmap-step__logo--arms {
+    width: clamp(31px, 9.8vw, 43px);
+    max-height: 43px;
+  }
+
+  .roadmap-step strong {
+    font-size: 0.84rem;
+  }
+
+  /* Project pages on mobile: image over text, with room for copy. */
+  .project-page,
+  .project-page:nth-child(even) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 1.5rem;
+    padding: 5.25rem 5vw 2.2rem;
+    overflow-y: auto;
+    background: #ffffff;
+  }
+
+  .project-page:nth-child(even) .project-page__visual,
+  .project-page:nth-child(even) .project-page__content {
+    grid-column: 1;
+  }
+
+  .project-page:nth-child(even) .project-page__visual {
+    grid-row: 1;
+  }
+
+  .project-page:nth-child(even) .project-page__content {
+    grid-row: 2;
+  }
+
+  .project-page__index {
+    top: 4rem;
+    right: 5vw;
+    font-size: 0.64rem;
+  }
+
+  .project-page__visual {
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-page h2 {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+
+  .project-page p {
+    font-size: 0.95rem;
+  }
+
+  .project-page__points li {
+    font-size: 0.86rem;
   }
 
   #card-11 {
@@ -854,11 +1554,6 @@ body {
     right: 5vw;
     width: auto;
     bottom: 4%;
-  }
-
-  /* Hide logos on mobile — too cluttered alongside cards */
-  #logo-um, #logo-df, #logo-splink {
-    display: none;
   }
 
   /* Smaller title on mobile */
