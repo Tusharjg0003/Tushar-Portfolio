@@ -5,7 +5,7 @@
  *
  * Architecture
  * ────────────
- *  1. Preloader  — fetches all frames into Image objects before GSAP starts
+ *  1. Preloader  — fetches the first frames, then streams the rest in the background
  *  2. Canvas     — DPR-aware renderer with object-fit: cover logic
  *  3. Timeline   — single GSAP timeline (8 virtual "seconds") scrubbed by scroll
  *     • Frame proxy  → drives canvas drawing via onUpdate
@@ -25,6 +25,8 @@
   /* ─── Constants ────────────────────────────────────────────────────────── */
 
   const TOTAL_FRAMES = 192;
+  const INITIAL_FRAME_COUNT = 16;
+  const BACKGROUND_FRAME_CONCURRENCY = 6;
   const FRAME_SEQUENCE_DURATION = 8;
   const ROADMAP_START_TIME = 7.35;
   const ROADMAP_END_TIME = 9.62;
@@ -55,9 +57,13 @@
 
   /** Pre-loaded Image objects indexed 0 – 191 */
   const images = new Array(TOTAL_FRAMES);
+  const framePromises = new Array(TOTAL_FRAMES);
+  const frameStates = new Array(TOTAL_FRAMES).fill('idle');
 
   /** The 0-based index of the frame currently drawn on canvas */
   let currentFrameIndex = 0;
+  let desiredFrameIndex = 0;
+  let scrollSequenceInitialized = false;
 
   /* ═══════════════════════════════════════════════════════════════════════════
      CANVAS — native-resolution renderer
@@ -115,8 +121,19 @@
    * @param {number} index  0-based frame index (0 – 191)
    */
   function renderFrame(index) {
+    desiredFrameIndex = index;
+
     const img = images[index];
-    if (!img || !img.naturalWidth) return;
+    if (!img || !img.naturalWidth) {
+      loadFrame(index, 'high');
+
+      const fallbackIndex = findNearestLoadedFrame(index);
+      if (fallbackIndex === null || fallbackIndex === currentFrameIndex) return;
+
+      renderFrame(fallbackIndex);
+      desiredFrameIndex = index;
+      return;
+    }
 
     // 1:1 draw — one source pixel → one canvas pixel
     ctx.clearRect(0, 0, $canvas.width, $canvas.height);
@@ -127,34 +144,86 @@
 
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     PRELOADER — loads all frames into memory before animation starts
+     PRELOADER — staged image loading for fast first paint
   ═══════════════════════════════════════════════════════════════════════════ */
 
-  /**
-   * Kicks off parallel loading of all frames.
-   *
-   * @param {function(number): void} onProgress  Called with 0 – 1 as each
-   *                                             image resolves (or errors).
-   * @param {function(): void}       onComplete   Called once every frame has
-   *                                             settled (loaded or errored).
-   */
-  function preloadImages(onProgress, onComplete) {
+  function loadFrame(index, fetchPriority = 'low') {
+    if (framePromises[index]) return framePromises[index];
+
+    const img = new Image();
+    img.decoding = 'async';
+    img.fetchPriority = fetchPriority;
+    images[index] = img;
+    frameStates[index] = 'loading';
+
+    framePromises[index] = new Promise((resolve) => {
+      img.onload = () => {
+        frameStates[index] = 'loaded';
+        resolve(img);
+
+        if (desiredFrameIndex === index) {
+          renderFrame(index);
+        }
+      };
+
+      img.onerror = () => {
+        frameStates[index] = 'error';
+        resolve(null);
+      };
+
+      img.src = frameSrc(index);
+    });
+
+    return framePromises[index];
+  }
+
+  function findNearestLoadedFrame(index) {
+    if (frameStates[index] === 'loaded') return index;
+
+    for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+      const previous = index - offset;
+      const next = index + offset;
+
+      if (previous >= 0 && frameStates[previous] === 'loaded') return previous;
+      if (next < TOTAL_FRAMES && frameStates[next] === 'loaded') return next;
+    }
+
+    return null;
+  }
+
+  function preloadInitialFrames(onProgress, onComplete) {
+    const initialCount = Math.min(INITIAL_FRAME_COUNT, TOTAL_FRAMES);
     let settledCount = 0;
 
     function onSettle() {
       settledCount += 1;
-      onProgress(settledCount / TOTAL_FRAMES);
-      if (settledCount === TOTAL_FRAMES) {
+      onProgress(settledCount / initialCount);
+      if (settledCount === initialCount) {
         onComplete();
       }
     }
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
-      const img   = new Image();
-      img.onload  = onSettle;
-      img.onerror = onSettle; // count failures to prevent hang
-      img.src     = frameSrc(i);
-      images[i]   = img;
+    for (let i = 0; i < initialCount; i++) {
+      loadFrame(i, i === 0 ? 'high' : 'auto').then(onSettle);
+    }
+  }
+
+  function preloadRemainingFrames() {
+    const queue = [];
+
+    for (let i = INITIAL_FRAME_COUNT; i < TOTAL_FRAMES; i++) {
+      queue.push(i);
+    }
+
+    function loadNext() {
+      const index = queue.shift();
+      if (index === undefined) return;
+
+      loadFrame(index).then(loadNext);
+    }
+
+    for (let i = 0; i < BACKGROUND_FRAME_CONCURRENCY; i++) {
+      loadNext();
     }
   }
 
@@ -235,12 +304,14 @@
     heading.dataset.split = 'true';
   }
 
-
   /* ═══════════════════════════════════════════════════════════════════════════
      GSAP SCROLL SEQUENCE
   ═══════════════════════════════════════════════════════════════════════════ */
 
   function initScrollSequence() {
+    if (scrollSequenceInitialized) return;
+    scrollSequenceInitialized = true;
+
     gsap.registerPlugin(ScrollTrigger);
     initRoadmapInteractions();
     splitProjectsIntroTitle();
@@ -298,7 +369,7 @@
 
         onUpdate(self) {
           // Live scroll-progress bar
-          $progressFill.style.width = `${self.progress * 100}%`;
+          $progressFill.style.transform = `scaleX(${self.progress})`;
         },
       },
       onUpdate() {
@@ -527,6 +598,9 @@
     // Update ARIA for screen-readers
     $loaderTrack.setAttribute('aria-valuenow', '100');
 
+    resetScrollPosition();
+    initScrollSequence();
+
     gsap.to($loader, {
       opacity  : 0,
       duration : 0.75,
@@ -534,8 +608,7 @@
       ease     : 'power2.inOut',
       onComplete() {
         $loader.style.display = 'none';
-        // Safe to initialise GSAP now — all images are in memory
-        initScrollSequence();
+        preloadRemainingFrames();
       },
     });
   }
@@ -545,7 +618,17 @@
      INIT
   ═══════════════════════════════════════════════════════════════════════════ */
 
+  function resetScrollPosition() {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    window.scrollTo(0, 0);
+  }
+
   function init() {
+    resetScrollPosition();
+
     // Size canvas before anything else
     resizeCanvas();
 
@@ -556,8 +639,8 @@
       resizeTimer = setTimeout(resizeCanvas, 120);
     });
 
-    // ── Begin preloading all frames ──────────────────────────────────────
-    preloadImages(
+    // Load enough frames for an instant first interaction, then stream the rest.
+    preloadInitialFrames(
 
       // onProgress — update the loader UI
       (progress) => {
@@ -567,10 +650,9 @@
         $loaderTrack.setAttribute('aria-valuenow', pct);
       },
 
-      // onComplete — resize to native frame dimensions, draw, then fade out loader
       () => {
-        resizeCanvas();     // now refImg is available → sets canvas to native resolution
-        renderFrame(0);     // show first frame before loader disappears
+        resizeCanvas();
+        renderFrame(0);
         dismissLoader();
       }
     );

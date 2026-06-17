@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Tushar Jaggi — Data Scientist & Full-Stack Developer. Building scalable data pipelines, ML platforms, and immersive web experiences." />
   <title>Tushar Jaggi — Portfolio</title>
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+  </script>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="preload" as="image" href="frames/frame_0001.webp" fetchpriority="high" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -80,8 +86,10 @@
           </div>
         </div>
         <div class="scroll-cta" aria-hidden="true">
-          <span>Scroll to explore</span>
-          <div class="scroll-arrow">↓</div>
+          <span>Scroll to begin</span>
+          <div class="scroll-gesture">
+            <span></span>
+          </div>
         </div>
       </div>
 
@@ -98,14 +106,14 @@
           <span>Zuspresso</span>
           <span>(M) Sdn</span>
         </div>
-        <img class="company-logo company-logo--um" src="logo/Universiti_Malaya_logo.png" alt="Universiti Malaya" draggable="false" onerror="this.style.visibility='hidden'" />
+        <img class="company-logo company-logo--um" src="logo/Universiti_Malaya_logo.webp" alt="Universiti Malaya" draggable="false" decoding="async" onerror="this.style.visibility='hidden'" />
         <img class="company-logo company-logo--monash" src="logo/monash_logo.png" alt="Monash University" draggable="false" onerror="this.style.visibility='hidden'" />
-        <img class="company-logo company-logo--df" src="logo/Digital_Futures_logo.png" alt="Digital Futures" draggable="false" onerror="this.style.visibility='hidden'" />
+        <img class="company-logo company-logo--df" src="logo/Digital_Futures_logo.webp" alt="Digital Futures" draggable="false" decoding="async" onerror="this.style.visibility='hidden'" />
         <div class="company-logo-label company-logo-label--df">
           <span>Digital Futures</span>
           <span>Saudi Arabia</span>
         </div>
-        <img class="company-logo company-logo--splink" src="logo/Splink_Social_logo.png" alt="Splink Social" draggable="false" onerror="this.style.visibility='hidden'" />
+        <img class="company-logo company-logo--splink" src="logo/Splink_Social_logo.webp" alt="Splink Social" draggable="false" decoding="async" onerror="this.style.visibility='hidden'" />
         <div class="company-logo-label company-logo-label--splink">
           <span>Splink</span>
           <span>Sdn.Bhd</span>
@@ -128,6 +136,7 @@
       <section id="experience-roadmap" aria-label="Work experience roadmap">
         <div class="roadmap-header">
           <h2>From data pipelines to live systems.</h2>
+          <p class="roadmap-hint">Click the cards to view more.</p>
         </div>
 
         <div class="roadmap-flow">
@@ -152,7 +161,7 @@
           </article>
 
           <article class="roadmap-step roadmap-step--um" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
-            <img class="roadmap-step__logo" src="logo/Universiti_Malaya_logo.png" alt="" draggable="false" />
+            <img class="roadmap-step__logo" src="logo/Universiti_Malaya_logo.webp" alt="" draggable="false" loading="lazy" decoding="async" />
             <span class="roadmap-step__date">Nov 2025 - Mar 2026</span>
             <h3>Universiti Malaya</h3>
             <p>Freelance Data Scientist</p>
@@ -171,7 +180,7 @@
           </article>
 
           <article class="roadmap-step roadmap-step--splink" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
-            <img class="roadmap-step__logo" src="logo/Splink_Social_logo.png" alt="" draggable="false" />
+            <img class="roadmap-step__logo" src="logo/Splink_Social_logo.webp" alt="" draggable="false" loading="lazy" decoding="async" />
             <span class="roadmap-step__date">Jan 2026 - May 2026</span>
             <h3>Splink Social</h3>
             <p>Freelance Web Developer</p>
@@ -190,7 +199,7 @@
           </article>
 
           <article class="roadmap-step roadmap-step--df" role="button" tabindex="0" aria-expanded="false" data-roadmap-card>
-            <img class="roadmap-step__logo" src="logo/Digital_Futures_logo.png" alt="" draggable="false" />
+            <img class="roadmap-step__logo" src="logo/Digital_Futures_logo.webp" alt="" draggable="false" loading="lazy" decoding="async" />
             <span class="roadmap-step__date">Feb 2026 - Present</span>
             <h3>Digital Futures</h3>
             <p>Freelance Full-Stack Developer</p>
@@ -242,7 +251,7 @@
         <article class="project-page project-page--mymurid" id="project-1" aria-label="MyMurid technical mentor project">
           <div class="project-page__index">01 / 04</div>
           <div class="project-page__visual">
-            <img src="images/mymurid.png" alt="MyMurid student meal pre-order app preview" />
+            <img src="images/mymurid.webp" alt="MyMurid student meal pre-order app preview" loading="lazy" decoding="async" />
           </div>
           <div class="project-page__content">
             <span class="project-page__meta">Technical Mentor · China-ASEAN Innovation Quest</span>
@@ -262,7 +271,7 @@
         <article class="project-page project-page--awas" id="project-2" aria-label="AWAS Stream Processing project">
           <div class="project-page__index">02 / 04</div>
           <div class="project-page__visual">
-            <img src="images/AWAS.png" alt="AWAS Stream Processing project preview" />
+            <img src="images/AWAS.webp" alt="AWAS Stream Processing project preview" loading="lazy" decoding="async" />
           </div>
           <div class="project-page__content">
             <span class="project-page__meta">Monash University · Kafka and Spark Structured Streaming</span>
@@ -282,7 +291,7 @@
         <article class="project-page project-page--fsm" id="project-3" aria-label="Field Service Management System project">
           <div class="project-page__index">03 / 04</div>
           <div class="project-page__visual">
-            <img src="images/fsms.png" alt="Field Service Management System project preview" />
+            <img src="images/fsms.webp" alt="Field Service Management System project preview" loading="lazy" decoding="async" />
           </div>
           <div class="project-page__content">
             <span class="project-page__meta">Final Year Project · Monash University</span>
@@ -302,7 +311,7 @@
         <article class="project-page project-page--bnd" id="project-4" aria-label="BND Global Clothing project">
           <div class="project-page__index">04 / 04</div>
           <div class="project-page__visual">
-            <img src="images/bnd.png" alt="BND Global Clothing brand project preview" />
+            <img src="images/bnd.webp" alt="BND Global Clothing brand project preview" loading="lazy" decoding="async" />
           </div>
           <div class="project-page__content">
             <span class="project-page__meta">Personal Project · Founder &amp; Creative Director</span>
@@ -352,9 +361,9 @@
        GSAP 3 + ScrollTrigger loaded from CDN,
        then our main module.
   ══════════════════════════════════════════ -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="main.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="main.js"></script>
 
 </body>
 </html>
