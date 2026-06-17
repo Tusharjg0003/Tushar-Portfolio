@@ -31,6 +31,7 @@
   const ROADMAP_START_TIME = 7.35;
   const ROADMAP_END_TIME = 9.62;
   const WORK_REVEAL_FRAME = 102;
+  const MOBILE_LANDSCAPE_QUERY = window.matchMedia('(max-width: 768px) and (orientation: portrait)');
   const WORK_REVEAL_TIME =
     ((WORK_REVEAL_FRAME - 1) / (TOTAL_FRAMES - 1)) * FRAME_SEQUENCE_DURATION;
 
@@ -75,22 +76,38 @@
      is far higher quality than canvas 2D software scaling.
   ═══════════════════════════════════════════════════════════════════════════ */
 
+  function getStageViewport() {
+    if (MOBILE_LANDSCAPE_QUERY.matches) {
+      return {
+        width: Math.max(window.innerWidth, window.innerHeight),
+        height: Math.min(window.innerWidth, window.innerHeight),
+      };
+    }
+
+    return {
+      width: window.innerWidth,
+      height: window.innerHeight,
+    };
+  }
+
   /**
    * Sizes the canvas to the frame's native pixel dimensions, then sets the
    * CSS dimensions so it fits inside the viewport (object-fit: contain logic).
    * Must be called on init and whenever the window is resized.
    */
   function resizeCanvas() {
+    const stageViewport = getStageViewport();
+
     // Use the first already-loaded frame to determine native dimensions.
     // Falls back to a temporary viewport-sized canvas before images arrive.
     const refImg = images.find((img) => img && img.naturalWidth > 0);
 
     if (!refImg) {
       // Temporary placeholder — will be corrected once the first frame loads
-      $canvas.width  = window.innerWidth;
-      $canvas.height = window.innerHeight;
-      $canvas.style.width  = `${window.innerWidth}px`;
-      $canvas.style.height = `${window.innerHeight}px`;
+      $canvas.width  = stageViewport.width;
+      $canvas.height = stageViewport.height;
+      $canvas.style.width  = `${stageViewport.width}px`;
+      $canvas.style.height = `${stageViewport.height}px`;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       return;
     }
@@ -104,7 +121,7 @@
 
     // CSS: scale to fit the viewport, preserving aspect ratio.
     // The browser GPU compositor handles this — no canvas software involved.
-    const scale = Math.min(window.innerWidth / nw, window.innerHeight / nh);
+    const scale = Math.min(stageViewport.width / nw, stageViewport.height / nh);
     $canvas.style.width  = `${Math.round(nw * scale)}px`;
     $canvas.style.height = `${Math.round(nh * scale)}px`;
 

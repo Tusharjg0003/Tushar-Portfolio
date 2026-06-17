@@ -1648,6 +1648,407 @@ body.is-project-mode .header-links a:hover {
   }
 }
 
+@media (max-width: 768px) {
+  body,
+  #scroll-container {
+    background: #eef1ec;
+  }
+
+  #canvas-wrapper {
+    background:
+      radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 28%, transparent 54%),
+      radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.82) 0%, transparent 42%),
+      radial-gradient(ellipse at 50% 88%, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0.08) 26%, transparent 58%),
+      linear-gradient(180deg, #eef1ec 0%, #f6f5f1 42%, #ebece7 100%);
+  }
+
+  #vignette {
+    background:
+      radial-gradient(ellipse at center, transparent 38%, rgba(255, 255, 255, 0.14) 62%, rgba(7, 7, 9, 0.34) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 26%, rgba(7, 7, 9, 0.14) 100%);
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  #canvas-wrapper {
+    width: 100vh;
+    height: 100vw;
+    min-height: 0;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+  }
+
+  #site-header,
+  #scroll-progress-track {
+    width: 100vh;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+  }
+
+  #site-header {
+    right: auto;
+    bottom: auto;
+    padding: 0.9rem 1.2rem;
+  }
+
+  #scroll-progress-track {
+    right: auto;
+  }
+
+  #intro-overlay {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0 6%;
+    text-align: left;
+  }
+
+  .intro-left {
+    text-align: left;
+  }
+
+  .intro-right,
+  .intro-edu {
+    text-align: right;
+  }
+
+  .intro-title {
+    font-size: clamp(3rem, 12vw, 4.8rem);
+  }
+
+  .intro-sub {
+    font-size: clamp(0.85rem, 2.9vw, 1.15rem);
+    letter-spacing: 0.14em;
+    line-height: 1.55;
+  }
+
+  .intro-edu {
+    gap: 0.42rem;
+  }
+
+  .intro-edu__school {
+    font-size: clamp(0.58rem, 1.8vw, 0.72rem);
+  }
+
+  .intro-edu__detail {
+    font-size: clamp(0.5rem, 1.5vw, 0.62rem);
+  }
+
+  .scroll-cta {
+    bottom: 4.2%;
+    transform: translateX(-50%) scale(0.82);
+  }
+
+  @keyframes scrollCueFloat {
+    0%, 100% { transform: translate(-50%, 0) scale(0.82); }
+    50%      { transform: translate(-50%, 5px) scale(0.82); }
+  }
+
+  .company-logo {
+    width: min(var(--size), 42vh);
+    max-height: 70vw;
+  }
+
+  .company-logo--zus {
+    --x: 20vh;
+    --y: 40vw;
+    --size: 156px;
+  }
+
+  .company-logo--um {
+    --x: 78vh;
+    --y: 38vw;
+    --size: 440px;
+  }
+
+  .company-logo--monash {
+    --x: 20vh;
+    --y: 38vw;
+    --size: 218px;
+  }
+
+  .company-logo--df {
+    --x: 20vh;
+    --y: 52vw;
+    --size: 440px;
+  }
+
+  .company-logo--splink {
+    --x: 78vh;
+    --y: 58vw;
+    --size: 264px;
+  }
+
+  .company-logo--vurloe {
+    --x: 20vh;
+    --y: 50vw;
+    --size: 160px;
+  }
+
+  .company-logo-label {
+    left: 79vh;
+    top: 47vw;
+    font-size: clamp(0.78rem, 3.2vw, 1.16rem);
+  }
+
+  .company-logo-label--df {
+    left: 75vh;
+    top: 59vw;
+    font-size: clamp(0.82rem, 3.3vw, 1.2rem);
+  }
+
+  .company-logo-label--zus {
+    font-size: clamp(1.7rem, 7vw, 2.45rem);
+  }
+
+  .company-logo-label--splink {
+    left: 22vh;
+    top: 58vw;
+    font-size: clamp(2.3rem, 12vw, 4.5rem);
+    text-align: left;
+  }
+
+  .company-logo-label--vurloe {
+    left: 78vh;
+    top: 54vw;
+    font-size: clamp(1.35rem, 5.8vw, 2rem);
+  }
+
+  #company-caption {
+    bottom: clamp(1.6rem, 7vw, 3rem);
+    width: min(92vh, 980px);
+    font-size: clamp(1.25rem, 6vw, 2.6rem);
+  }
+
+  #work-experience-reveal h2 {
+    font-size: clamp(3.1rem, 18vw, 7rem);
+  }
+
+  #experience-roadmap {
+    grid-template-rows: auto 1fr;
+    gap: clamp(0.9rem, 4vw, 1.5rem);
+    min-height: 100%;
+    padding: clamp(3.4rem, 10vw, 4.5rem) clamp(1.2rem, 6vh, 3rem) clamp(1.1rem, 4vw, 1.8rem);
+    overflow: hidden;
+  }
+
+  .roadmap-header h2 {
+    max-width: 13ch;
+    font-size: clamp(1.7rem, 8.5vw, 3rem);
+  }
+
+  .roadmap-hint {
+    margin-top: 0.65rem;
+    font-size: 0.52rem;
+  }
+
+  .roadmap-flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(0.35rem, 1.8vh, 0.8rem);
+    padding-left: 0;
+  }
+
+  .roadmap-line {
+    left: 6%;
+    right: 6%;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform: translateY(-50%) scaleX(var(--line-progress));
+    transform-origin: left center;
+  }
+
+  .roadmap-step,
+  .roadmap-step:nth-of-type(even),
+  .roadmap-step:nth-of-type(odd) {
+    width: 100%;
+    min-height: clamp(118px, 34vw, 180px);
+    padding: clamp(0.62rem, 2.2vw, 0.95rem);
+  }
+
+  .roadmap-step.is-expanded,
+  .roadmap-step--df.is-expanded,
+  .roadmap-step--monash.is-expanded {
+    width: min(430px, 48vh);
+  }
+
+  .roadmap-step--df.is-expanded,
+  .roadmap-step--monash.is-expanded {
+    justify-self: end;
+  }
+
+  .roadmap-step--zus,
+  .roadmap-step--splink,
+  .roadmap-step--monash {
+    margin-top: -1.3rem;
+  }
+
+  .roadmap-step--um,
+  .roadmap-step--df {
+    margin-top: 1.3rem;
+  }
+
+  .roadmap-step::before {
+    left: 50%;
+    top: 0;
+  }
+
+  .roadmap-step__logo,
+  .roadmap-step--um .roadmap-step__logo,
+  .roadmap-step--df .roadmap-step__logo {
+    left: 50%;
+    right: auto;
+    top: -2.35rem;
+    bottom: auto;
+    width: clamp(28px, 5.4vw, 44px);
+    max-height: 42px;
+    transform: translateX(-50%);
+  }
+
+  .roadmap-step--um .roadmap-step__logo,
+  .roadmap-step--df .roadmap-step__logo {
+    top: auto;
+    bottom: -2.3rem;
+    width: clamp(52px, 13vw, 82px);
+    max-height: 62px;
+  }
+
+  .roadmap-step--um .roadmap-step__logo {
+    width: clamp(38px, 9.5vw, 58px);
+  }
+
+  .roadmap-step__logo--arms {
+    width: clamp(30px, 6.5vw, 44px);
+  }
+
+  .roadmap-step__date {
+    margin-bottom: 0.4rem;
+    font-size: 0.46rem;
+  }
+
+  .roadmap-step h3 {
+    font-size: clamp(0.92rem, 4.5vw, 1.55rem);
+  }
+
+  .roadmap-step p {
+    margin-bottom: 0.55rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.09em;
+  }
+
+  .roadmap-step strong,
+  .roadmap-step__details span,
+  .roadmap-detail-list li {
+    font-size: clamp(0.58rem, 2vw, 0.72rem);
+    line-height: 1.42;
+  }
+
+  .roadmap-proof span {
+    min-height: 1.22rem;
+    font-size: 0.46rem;
+  }
+
+  .project-page,
+  .project-page:nth-child(even) {
+    grid-template-columns: minmax(240px, 0.95fr) minmax(240px, 0.8fr);
+    grid-template-rows: 1fr;
+    align-content: stretch;
+    align-items: center;
+    gap: clamp(1.1rem, 5vh, 2.4rem);
+    min-height: 100%;
+    padding: clamp(3.4rem, 10vw, 4.5rem) clamp(1.2rem, 6vh, 3.2rem) clamp(1.1rem, 4vw, 1.8rem);
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 62%, var(--project-tint) 100%);
+  }
+
+  .project-page:nth-child(even) {
+    grid-template-columns: minmax(240px, 0.8fr) minmax(240px, 0.95fr);
+  }
+
+  .project-page:nth-child(even) .project-page__visual {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .project-page:nth-child(even) .project-page__content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .project-page__index {
+    top: clamp(2.9rem, 8vw, 3.8rem);
+    right: clamp(1.2rem, 6vh, 3.2rem);
+  }
+
+  .project-page__visual {
+    aspect-ratio: 5 / 4;
+  }
+
+  .project-page__meta {
+    margin-bottom: 0.55rem;
+    font-size: 0.52rem;
+  }
+
+  .project-page h2 {
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.65rem, 7.2vw, 3rem);
+  }
+
+  .project-page p {
+    font-size: clamp(0.72rem, 2.3vw, 0.88rem);
+    line-height: 1.5;
+  }
+
+  .project-page__points {
+    gap: 0.36rem;
+    margin-top: 0.8rem;
+  }
+
+  .project-page__points li {
+    font-size: clamp(0.62rem, 2vw, 0.78rem);
+    line-height: 1.36;
+  }
+
+  .project-page__tags {
+    gap: 0.35rem;
+    margin-top: 0.9rem;
+  }
+
+  .project-page__tags span {
+    padding: 0.28rem 0.48rem;
+    font-size: 0.48rem;
+  }
+
+  #card-11 {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: clamp(3rem, 10vw, 4.5rem) 8vh clamp(1.2rem, 4vw, 2rem);
+  }
+
+  .glass-card--cta .card-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+
+  .glass-card--cta .card-body {
+    font-size: clamp(0.78rem, 2.5vw, 1rem);
+  }
+
+  .card-contact {
+    flex-direction: row;
+  }
+
+  .contact-link--email,
+  .contact-link--phone {
+    font-size: 0.82rem;
+    padding: 0.62rem 1.2rem;
+  }
+}
+
 /* ─── Reduced-motion preference ─────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .scroll-cta,
