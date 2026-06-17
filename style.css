@@ -266,7 +266,7 @@ body.is-project-mode .header-links a:hover {
   justify-content: space-between;
   padding: 0 6%;
   pointer-events: none;
-  z-index: 10;
+  z-index: 900;
 }
 
 /* Left half — name */
@@ -344,6 +344,7 @@ body.is-project-mode .header-links a:hover {
   position: absolute;
   bottom: 4.5%;
   left: 50%;
+  z-index: 950;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -366,6 +367,10 @@ body.is-project-mode .header-links a:hover {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(10, 10, 15, 0.58);
+}
+
+.scroll-cta__label--mobile {
+  display: none;
 }
 
 .scroll-gesture {
@@ -574,7 +579,7 @@ body.is-project-mode .header-links a:hover {
   position: absolute;
   left: 50%;
   bottom: clamp(3.8rem, 7vh, 5.5rem);
-  z-index: 19;
+  z-index: 950;
   width: min(92vw, 1180px);
   transform: translateX(-50%);
   color: rgba(255, 255, 255, 0.92);
@@ -1670,6 +1675,12 @@ body.is-project-mode .header-links a:hover {
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
+  #intro-overlay,
+  .scroll-cta,
+  #company-caption {
+    z-index: 1200;
+  }
+
   #canvas-wrapper {
     width: 100vh;
     height: 100vw;
@@ -1736,13 +1747,56 @@ body.is-project-mode .header-links a:hover {
   }
 
   .scroll-cta {
-    bottom: 4.2%;
-    transform: translateX(-50%) scale(0.82);
+    top: auto;
+    right: 3.5%;
+    bottom: calc(4.2% + 15%);
+    left: auto;
+    transform: scale(0.82);
+    flex-direction: row;
+    gap: 0.58rem;
+    padding: 0.54rem 0.82rem;
   }
 
   @keyframes scrollCueFloat {
-    0%, 100% { transform: translate(-50%, 0) scale(0.82); }
-    50%      { transform: translate(-50%, 5px) scale(0.82); }
+    0%, 100% { transform: translateX(0) scale(0.82); }
+    50%      { transform: translateX(5px) scale(0.82); }
+  }
+
+  .scroll-cta__label--default {
+    display: none;
+  }
+
+  .scroll-cta__label--mobile {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .scroll-gesture {
+    width: 26px;
+    height: 16px;
+  }
+
+  .scroll-gesture span {
+    left: 5px;
+    top: 50%;
+    width: 5px;
+    height: 2.5px;
+    transform: translateY(-50%);
+    animation-name: scrollWheelMoveRight;
+  }
+
+  .scroll-gesture::after {
+    left: auto;
+    right: -8px;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+
+  @keyframes scrollWheelMoveRight {
+    0%   { transform: translate(0, -50%); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translate(12px, -50%); opacity: 0; }
   }
 
   .company-logo {
@@ -1816,7 +1870,7 @@ body.is-project-mode .header-links a:hover {
   }
 
   #company-caption {
-    bottom: clamp(1.6rem, 7vw, 3rem);
+    bottom: calc(clamp(1.6rem, 7vw, 3rem) + 15%);
     width: min(92vh, 980px);
     font-size: clamp(1.25rem, 6vw, 2.6rem);
   }
